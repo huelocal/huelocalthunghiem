@@ -359,14 +359,13 @@
     <!-- 5. REAL AI COMPANION CHAT (KHUNG HUELOCAL PASS) -->
     <section id="ai-companion" class="py-16 px-4 container mx-auto max-w-5xl relative z-10">
         <div class="bg-[#0D3322] text-cream rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-[#F3C68F]/35 space-y-5">
-            <!-- Header khung AI -->
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/15 pb-4">
                 <div class="flex items-center gap-3">
                     <img src="avthuelocal.jpg" alt="HueLocal AI" class="w-11 h-11 rounded-2xl object-cover border border-[#F3C68F]">
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="text-[10px] font-extrabold uppercase tracking-widest bg-[#F3C68F] text-[#0D3322] px-2.5 py-0.5 rounded-full">Live AI Companion</span>
-                            <span id="ai-status-pill" class="text-[11px] bg-white/10 text-cream/90 px-2.5 py-0.5 rounded-full">Đang dùng: Proxy / API</span>
+                            <span id="ai-status-pill" class="text-[11px] bg-white/10 text-cream/90 px-2.5 py-0.5 rounded-full">Đang dùng: Apps Script Proxy</span>
                         </div>
                         <h2 id="ai-title" class="font-serif text-xl sm:text-2xl font-bold text-white mt-1">AI Đồng hành & Giải mã Văn hóa Huế</h2>
                     </div>
@@ -382,7 +381,6 @@
                 </div>
             </div>
 
-            <!-- Thanh cấu hình API (ẩn/hiện gọn gàng) -->
             <div id="ai-settings-panel" class="hidden bg-black/30 rounded-2xl p-4 border border-[#F3C68F]/25 space-y-3 text-xs">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div>
@@ -393,8 +391,8 @@
                         </select>
                     </div>
                     <div id="proxy-url-box">
-                        <label class="block text-[#F3C68F] font-bold mb-1">Endpoint URL (/api/chat hoặc GAS URL)</label>
-                        <input type="text" id="ai-endpoint" value="/api/chat" placeholder="https://.../exec hoặc /api/chat" class="w-full bg-white text-black rounded-xl px-3 py-2">
+                        <label class="block text-[#F3C68F] font-bold mb-1">Endpoint URL (Apps Script / Proxy)</label>
+                        <input type="text" id="ai-endpoint" value="https://script.google.com/macros/s/AKfycbyrO2J0Ck_-Wtw1zQC0Ty8y9PjOXC6rDfqWZOZvBYqPqt6RGFwLRX9KowCIPaSgu0yJ/exec" class="w-full bg-white text-black rounded-xl px-3 py-2">
                     </div>
                     <div id="gemini-key-box" class="hidden">
                         <label class="block text-[#F3C68F] font-bold mb-1">Gemini API Key (chỉ dùng test cá nhân)</label>
@@ -406,12 +404,11 @@
                     </div>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-1">
-                    <span class="text-[11px] text-cream/75">* Nên gọi qua backend proxy để giấu API key thật trên production.</span>
+                    <span class="text-[11px] text-cream/75">* API Key nằm trên Google Apps Script nên không lộ trên GitHub Pages.</span>
                     <button onclick="saveAiConfig()" class="bg-[#F3C68F] text-[#0D3322] px-4 py-1.5 rounded-xl font-extrabold">Lưu cấu hình</button>
                 </div>
             </div>
 
-            <!-- Gợi ý câu hỏi nhanh -->
             <div class="flex flex-wrap gap-2">
                 <button onclick="sendQuickPrompt('Lên lịch trình 1 ngày khám phá Huế kết hợp làng nghề và quán cà phê yên tĩnh cho người thích chụp ảnh.')" class="bg-white/10 hover:bg-[#F3C68F] hover:text-[#0D3322] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15">
                     Lịch trình 1 ngày chụp ảnh & làng nghề
@@ -424,7 +421,6 @@
                 </button>
             </div>
 
-            <!-- Khung hội thoại Chat -->
             <div id="ai-chat-messages" class="bg-cream text-black rounded-2xl p-4 sm:p-5 h-80 overflow-y-auto space-y-3 border border-[#F3C68F]/40 shadow-inner">
                 <div class="flex items-start gap-2.5">
                     <div class="w-8 h-8 rounded-full bg-[#0D3322] text-[#F3C68F] flex items-center justify-center text-xs font-black shrink-0 mt-0.5">AI</div>
@@ -434,7 +430,6 @@
                 </div>
             </div>
 
-            <!-- Ô nhập tin nhắn -->
             <form onsubmit="handleAiChatSubmit(event)" class="flex items-center gap-2.5">
                 <input type="text" id="ai-chat-input" required placeholder="Hỏi AI về lịch trình Huế, văn hóa, quán ngon, cách đi lại..."
                     class="flex-1 bg-cream text-black placeholder:text-black/50 rounded-2xl px-4 py-3.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F3C68F]">
@@ -820,6 +815,7 @@
 
     <script>
         const SHEET_BEST_URL = 'https://api.sheetbest.com/sheets/b528dd02-deea-4083-a934-840b4872d09e';
+        const DEFAULT_GAS_PROXY_URL = 'https://script.google.com/macros/s/AKfycbyrO2J0Ck_-Wtw1zQC0Ty8y9PjOXC6rDfqWZOZvBYqPqt6RGFwLRX9KowCIPaSgu0yJ/exec';
 
         const spotsData = [
             { id: 'dainoi', qrCode: 'HL-QR-01', category: 'heritage', catLabel: 'Heritage', points: 30, img: 'dainoi.jpg', titleVi: 'Đại Nội Huế', titleEn: 'Hue Imperial Citadel', descVi: 'Kinh thành triều Nguyễn với kiến trúc cung điện nguy nga, nơi lưu giữ dấu ấn lịch sử hàng trăm năm.', descEn: 'The power center of the Nguyen Dynasty featuring magnificent palaces and royal heritage.', address: '23 Đoàn Thị Điểm, TP. Huế', mapQuery: 'Dai Noi Hue', questVi: 'Cổng chính phía Nam dẫn vào Hoàng Thành Huế có tên là gì?', optionsVi: ['Ngọ Môn', 'Hiển Nhơn', 'Chương Đức'], answerIdx: 0 },
@@ -857,11 +853,14 @@ Nếu người dùng hỏi ngoài phạm vi hoặc cần kiểm tra thực tế 
         let activeSpot = null;
         let chatHistory = [];
 
-        let aiConfig = JSON.parse(localStorage.getItem('huelocal_ai_config')) || {
-            mode: 'proxy',
-            endpoint: '/api/chat',
-            apiKey: '',
-            model: 'gemini-2.5-flash'
+        const savedAiConfig = JSON.parse(localStorage.getItem('huelocal_ai_config')) || {};
+        let aiConfig = {
+            mode: savedAiConfig.mode || 'proxy',
+            endpoint: (savedAiConfig.endpoint && !savedAiConfig.endpoint.startsWith('/api/'))
+                ? savedAiConfig.endpoint
+                : DEFAULT_GAS_PROXY_URL,
+            apiKey: savedAiConfig.apiKey || '',
+            model: savedAiConfig.model || 'gemini-2.5-flash'
         };
 
         let db = {
@@ -885,7 +884,7 @@ Nếu người dùng hỏi ngoài phạm vi hoặc cần kiểm tra thực tế 
         function toggleAiSettings() {
             document.getElementById('ai-settings-panel').classList.toggle('hidden');
             document.getElementById('ai-mode').value = aiConfig.mode;
-            document.getElementById('ai-endpoint').value = aiConfig.endpoint || '/api/chat';
+            document.getElementById('ai-endpoint').value = aiConfig.endpoint || DEFAULT_GAS_PROXY_URL;
             document.getElementById('ai-api-key').value = aiConfig.apiKey || '';
             document.getElementById('ai-model').value = aiConfig.model || 'gemini-2.5-flash';
             updateAiModeUI();
@@ -900,13 +899,13 @@ Nếu người dùng hỏi ngoài phạm vi hoặc cần kiểm tra thực tế 
         function saveAiConfig() {
             aiConfig = {
                 mode: document.getElementById('ai-mode').value,
-                endpoint: document.getElementById('ai-endpoint').value.trim(),
+                endpoint: document.getElementById('ai-endpoint').value.trim() || DEFAULT_GAS_PROXY_URL,
                 apiKey: document.getElementById('ai-api-key').value.trim(),
                 model: document.getElementById('ai-model').value.trim() || 'gemini-2.5-flash'
             };
             localStorage.setItem('huelocal_ai_config', JSON.stringify(aiConfig));
             document.getElementById('ai-status-pill').innerText =
-                aiConfig.mode === 'gemini-direct' ? `Trực tiếp · ${aiConfig.model}` : `Proxy · ${aiConfig.endpoint || '/api/chat'}`;
+                aiConfig.mode === 'gemini-direct' ? `Trực tiếp · ${aiConfig.model}` : 'Apps Script Proxy';
             document.getElementById('ai-settings-panel').classList.add('hidden');
         }
 
@@ -922,25 +921,28 @@ Nếu người dùng hỏi ngoài phạm vi hoặc cần kiểm tra thực tế 
             `;
         }
 
-        function appendChatBubble(role, text, isLoading = false) {
-            const box = document.getElementById('ai-chat-messages');
-            const id = isLoading ? 'ai-loading-bubble' : 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-            const isUser = role === 'user';
-
-            const escaped = text
+        function formatChatText(text) {
+            return String(text || '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
                 .replace(/\n/g, '<br>');
+        }
+
+        function appendChatBubble(role, text, isLoading = false, allowHtml = false) {
+            const box = document.getElementById('ai-chat-messages');
+            const id = isLoading ? 'ai-loading-bubble' : 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+            const isUser = role === 'user';
+            const rendered = allowHtml ? text : formatChatText(text);
 
             const html = isUser
                 ? `<div id="${id}" class="flex items-start justify-end gap-2.5">
-                    <div class="bg-[#0D3322] text-cream rounded-2xl rounded-tr-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow">${escaped}</div>
+                    <div class="bg-[#0D3322] text-cream rounded-2xl rounded-tr-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow">${rendered}</div>
                    </div>`
                 : `<div id="${id}" class="flex items-start gap-2.5">
                     <div class="w-8 h-8 rounded-full bg-[#0D3322] text-[#F3C68F] flex items-center justify-center text-xs font-black shrink-0 mt-0.5">AI</div>
-                    <div class="bg-white border border-[#0D3322]/15 rounded-2xl rounded-tl-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow-sm">${escaped}</div>
+                    <div class="bg-white border border-[#0D3322]/15 rounded-2xl rounded-tl-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow-sm">${rendered}</div>
                    </div>`;
 
             box.insertAdjacentHTML('beforeend', html);
@@ -974,18 +976,24 @@ Nếu người dùng hỏi ngoài phạm vi hoặc cần kiểm tra thực tế 
                 return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Không nhận được phản hồi từ AI.';
             }
 
-            const endpoint = aiConfig.endpoint || '/api/chat';
+            const endpoint = aiConfig.endpoint || DEFAULT_GAS_PROXY_URL;
             const res = await fetch(endpoint, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                     model: aiConfig.model,
                     systemPrompt: `${AI_SYSTEM_PROMPT}\n${passportContext}`,
                     messages: history
                 })
             });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+            const rawText = await res.text();
+            let data;
+            try {
+                data = JSON.parse(rawText);
+            } catch (_) {
+                throw new Error('Phản hồi từ endpoint không phải JSON hợp lệ.');
+            }
+            if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
             return data.reply || data.text || data.candidates?.[0]?.content?.parts?.[0]?.text || 'Không nhận được phản hồi.';
         }
 
@@ -1006,7 +1014,7 @@ Nếu người dùng hỏi ngoài phạm vi hoặc cần kiểm tra thực tế 
             input.value = '';
             sendBtn.disabled = true;
 
-            const loadingId = appendChatBubble('assistant', '<i class="fa-solid fa-circle-notch fa-spin mr-1.5 text-[#0D3322]"></i> Đang suy nghĩ...', true);
+            const loadingId = appendChatBubble('assistant', '<i class="fa-solid fa-circle-notch fa-spin mr-1.5 text-[#0D3322]"></i> Đang suy nghĩ...', true, true);
 
             try {
                 const reply = await callRealAi(chatHistory.slice(-10));
@@ -1017,7 +1025,9 @@ Nếu người dùng hỏi ngoài phạm vi hoặc cần kiểm tra thực tế 
                 document.getElementById(loadingId)?.remove();
                 appendChatBubble(
                     'assistant',
-                    `Chưa kết nối được API (${err.message}). Bấm <strong>Cấu hình API</strong> ở góc trên để kiểm tra Endpoint Proxy hoặc nhập Gemini API Key test.`
+                    `Chưa kết nối được API (${formatChatText(err.message)}). Bấm <strong>Cấu hình API</strong> ở góc trên để kiểm tra link Apps Script hoặc Gemini API Key.`,
+                    false,
+                    true
                 );
             } finally {
                 sendBtn.disabled = false;
@@ -1308,7 +1318,7 @@ Nếu người dùng hỏi ngoài phạm vi hoặc cần kiểm tra thực tế 
                 document.getElementById('passport-subtitle').innerText = 'Lưu giữ hành trình, dấu mốc văn hóa và đổi ưu đãi từ đối tác địa phương.';
                 document.getElementById('explore-title').innerText = 'Điểm đến & Nhiệm vụ QR';
                 document.getElementById('map-title').innerText = 'Bản đồ tuyến trải nghiệm Huế';
-                document.getElementById('ai-title').innerText = 'Trợ lý Lịch trình & Giải mã Văn hóa Huế';
+                document.getElementById('ai-title').innerText = 'AI Đồng hành & Giải mã Văn hóa Huế';
                 document.getElementById('stories-title').innerText = 'Những chuyến đi qua lăng kính bản địa';
                 document.getElementById('partners-title').innerText = 'Đối tác & Điểm chấp nhận Pass';
                 document.getElementById('contact-title').innerText = 'Đặt trải nghiệm bản địa';
@@ -1448,7 +1458,7 @@ Nếu người dùng hỏi ngoài phạm vi hoặc cần kiểm tra thực tế 
             renderPassport();
             selectRoute('imperial');
             document.getElementById('ai-status-pill').innerText =
-                aiConfig.mode === 'gemini-direct' ? `Trực tiếp · ${aiConfig.model}` : `Proxy · ${aiConfig.endpoint || '/api/chat'}`;
+                aiConfig.mode === 'gemini-direct' ? `Trực tiếp · ${aiConfig.model}` : 'Apps Script Proxy';
 
             const params = new URLSearchParams(window.location.search);
             const qrParam = params.get('qr');
