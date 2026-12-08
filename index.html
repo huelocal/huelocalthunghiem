@@ -230,7 +230,7 @@
                                 <div id="passport-progress-bar" class="bg-[#F3C68F] h-full transition-all duration-500" style="width: 0%;"></div>
                             </div>
                             <p data-i18n="passport_legal_mini" class="text-[10px] text-cream/70 leading-snug pt-1">
-                                * Hộ chiếu trải nghiệm điện tử, không phải hộ chiếu/giấy tờ xuất nhập cảnh do Nhà nước cấp.
+* Hộ chiếu trải nghiệm điện tử, không phải hộ chiếu/giấy tờ xuất nhập cảnh do Nhà nước cấp.
                             </p>
                         </div>
                     </div>
@@ -387,7 +387,7 @@
         </div>
     </section>
 
-    <!-- 5. REAL AI COMPANION CHAT (KHUNG HUELOCAL PASS) -->
+    <!-- 5. AUTO AI COMPANION CHAT (KHUNG HUELOCAL PASS) -->
     <section id="ai-companion" class="py-16 px-4 container mx-auto max-w-5xl relative z-10">
         <div class="bg-[#0D3322] text-cream rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-[#F3C68F]/35 space-y-5">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/15 pb-4">
@@ -396,58 +396,25 @@
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="text-[10px] font-extrabold uppercase tracking-widest bg-[#F3C68F] text-[#0D3322] px-2.5 py-0.5 rounded-full">Live AI Companion</span>
-                            <span id="ai-status-pill" class="text-[11px] bg-white/10 text-cream/90 px-2.5 py-0.5 rounded-full">Apps Script Proxy</span>
+                            <span id="ai-status-pill" class="text-[11px] bg-white/10 text-[#F3C68F] font-semibold px-2.5 py-0.5 rounded-full">Auto</span>
                         </div>
                         <h2 id="ai-title" data-i18n="ai_title" class="font-serif text-xl sm:text-2xl font-bold text-white mt-1">AI Đồng hành & Giải mã Văn hóa Huế</h2>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2 flex-wrap">
-                    <button onclick="toggleAiSettings()" class="bg-white/10 hover:bg-white/20 text-cream border border-white/20 px-3.5 py-2 rounded-xl text-xs font-bold transition">
-                        <i class="fa-solid fa-sliders mr-1 text-[#F3C68F]"></i> <span data-i18n="ai_btn_config">Cấu hình API</span>
-                    </button>
-                    <button onclick="clearAiChat()" class="bg-white/10 hover:bg-white/20 text-cream border border-white/20 px-3.5 py-2 rounded-xl text-xs font-bold transition">
-                        <i class="fa-solid fa-rotate-left mr-1 text-[#F3C68F]"></i> <span data-i18n="ai_btn_new">Chat mới</span>
-                    </button>
-                </div>
-            </div>
-
-            <div id="ai-settings-panel" class="hidden bg-black/30 rounded-2xl p-4 border border-[#F3C68F]/25 space-y-3 text-xs">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div>
-                        <label data-i18n="ai_cfg_mode" class="block text-[#F3C68F] font-bold mb-1">Chế độ kết nối</label>
-                        <select id="ai-mode" onchange="updateAiModeUI()" class="w-full bg-[#0D3322] text-white border border-white/20 rounded-xl px-3 py-2 font-semibold">
-                            <option value="proxy" selected>Proxy Server / Apps Script (Khuyên dùng)</option>
-                            <option value="gemini-direct">Gemini API trực tiếp (Test nhanh)</option>
-                        </select>
-                    </div>
-                    <div id="proxy-url-box">
-                        <label class="block text-[#F3C68F] font-bold mb-1">Endpoint URL (Apps Script / Proxy)</label>
-                        <input type="text" id="ai-endpoint" value="https://script.google.com/macros/s/AKfycbxk_ujLavAVZjHAwX8Lb-iM-45l7vb2HU06M0FKrqJkhdkTt_hl4qSEQP1MDSz1bsI5/exec" class="w-full bg-white text-black rounded-xl px-3 py-2 font-mono">
-                    </div>
-                    <div id="gemini-key-box" class="hidden">
-                        <label class="block text-[#F3C68F] font-bold mb-1">Gemini API Key (chỉ dùng test cá nhân)</label>
-                        <input type="password" id="ai-api-key" placeholder="AIza..." class="w-full bg-white text-black rounded-xl px-3 py-2 font-mono">
-                    </div>
-                    <div>
-                        <label class="block text-[#F3C68F] font-bold mb-1">Model</label>
-                        <input type="text" id="ai-model" value="gemini-2.5-flash" class="w-full bg-white text-black rounded-xl px-3 py-2 font-mono">
-                    </div>
-                </div>
-                <div class="flex items-center justify-between gap-2 pt-1">
-                    <span data-i18n="ai_cfg_note" class="text-[11px] text-cream/75">* API Key nằm trên Google Apps Script nên không lộ trên GitHub Pages.</span>
-                    <button onclick="saveAiConfig()" data-i18n="ai_cfg_save" class="bg-[#F3C68F] text-[#0D3322] px-4 py-1.5 rounded-xl font-extrabold">Lưu cấu hình</button>
-                </div>
+                <button type="button" onclick="clearAiChat()" class="bg-white/10 hover:bg-white/20 text-cream border border-white/20 px-3.5 py-2 rounded-xl text-xs font-bold transition">
+                    <i class="fa-solid fa-rotate-left mr-1 text-[#F3C68F]"></i> <span data-i18n="ai_btn_new">Chat mới</span>
+                </button>
             </div>
 
             <div class="flex flex-wrap gap-2">
-                <button onclick="sendQuickPrompt('prompt1')" data-i18n="ai_chip_1" class="bg-white/10 hover:bg-[#F3C68F] hover:text-[#0D3322] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15">
+                <button type="button" onclick="sendQuickPrompt('prompt1')" data-i18n="ai_chip_1" class="bg-white/10 hover:bg-[#F3C68F] hover:text-[#0D3322] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15">
                     Lịch trình 1 ngày chụp ảnh & làng nghề
                 </button>
-                <button onclick="sendQuickPrompt('prompt2')" data-i18n="ai_chip_2" class="bg-white/10 hover:bg-[#F3C68F] hover:text-[#0D3322] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15">
+                <button type="button" onclick="sendQuickPrompt('prompt2')" data-i18n="ai_chip_2" class="bg-white/10 hover:bg-[#F3C68F] hover:text-[#0D3322] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15">
                     Giải mã “chi mô răng rứa”
                 </button>
-                <button onclick="sendQuickPrompt('prompt3')" data-i18n="ai_chip_3" class="bg-white/10 hover:bg-[#F3C68F] hover:text-[#0D3322] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15">
+                <button type="button" onclick="sendQuickPrompt('prompt3')" data-i18n="ai_chip_3" class="bg-white/10 hover:bg-[#F3C68F] hover:text-[#0D3322] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15">
                     Lưu ý ứng xử tại di tích & chùa
                 </button>
             </div>
@@ -461,7 +428,7 @@
                 </div>
             </div>
 
-            <form onsubmit="handleAiChatSubmit(event)" class="flex items-center gap-2.5">
+            <form id="ai-chat-form" onsubmit="handleAiChatSubmit(event)" class="flex items-center gap-2.5">
                 <input type="text" id="ai-chat-input" data-i18n-placeholder="ai_input_placeholder" required placeholder="Hỏi AI về lịch trình Huế, văn hóa, quán ngon, cách đi lại..."
                     class="flex-1 bg-cream text-black placeholder:text-black/50 rounded-2xl px-4 py-3.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F3C68F]">
                 <button type="submit" id="ai-send-btn" class="bg-[#F3C68F] hover:opacity-95 text-[#0D3322] px-5 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition shadow-lg flex items-center gap-2 shrink-0">
@@ -470,7 +437,7 @@
             </form>
 
             <p data-i18n="ai_disclaimer" class="text-[11px] text-cream/75 leading-snug">
-                * Nội dung do AI tạo ra nhằm hỗ trợ tham khảo trải nghiệm; giờ mở cửa, giá vé hoặc lịch trình thực tế tại từng điểm đến có thể thay đổi theo mùa/thời tiết.
+* Nội dung do AI tạo ra nhằm hỗ trợ tham khảo trải nghiệm; giờ mở cửa, giá vé hoặc lịch trình thực tế tại từng điểm đến có thể thay đổi theo mùa/thời tiết.
             </p>
         </div>
     </section>
@@ -845,8 +812,8 @@
     </div>
 
     <script>
-        const SHEET_BEST_URL = 'https://api.sheetbest.com/sheets/b528dd02-deea-4083-a934-840b4872d09e';
-        const DEFAULT_GAS_PROXY_URL = 'https://script.google.com/macros/s/AKfycbxk_ujLavAVZjHAwX8Lb-iM-45l7vb2HU06M0FKrqJkhdkTt_hl4qSEQP1MDSz1bsI5/exec';
+        const HUELOCAL_GAS_URL = 'https://script.google.com/macros/s/AKfycbxFK9x2pwir1xUUfj9Rr73WA6bpA_foyRVQyu1fKtwdzb4PRkMg2OXWpM9QKNXC67rsPQ/exec';
+        const HUELOCAL_AI_MODEL = 'gemini-2.5-flash';
 
         const i18n = {
             vi: {
@@ -911,11 +878,7 @@
                 map_dir_link: 'Chỉ đường tới đây →',
                 gmaps_btn_text: 'Mở chỉ đường trên Google Maps',
                 ai_title: 'AI Đồng hành & Giải mã Văn hóa Huế',
-                ai_btn_config: 'Cấu hình API',
                 ai_btn_new: 'Chat mới',
-                ai_cfg_mode: 'Chế độ kết nối',
-                ai_cfg_note: '* API Key được bảo mật trên Google Apps Script, không lộ trên mã nguồn GitHub.',
-                ai_cfg_save: 'Lưu cấu hình',
                 ai_chip_1: 'Lịch trình 1 ngày chụp ảnh & làng nghề',
                 ai_chip_2: 'Giải mã “chi mô răng rứa”',
                 ai_chip_3: 'Lưu ý ứng xử tại di tích & chùa',
@@ -1049,11 +1012,7 @@
                 map_dir_link: 'Get Directions →',
                 gmaps_btn_text: 'Open Directions in Google Maps',
                 ai_title: 'AI Travel Companion & Cultural Decoder',
-                ai_btn_config: 'API Settings',
                 ai_btn_new: 'New Chat',
-                ai_cfg_mode: 'Connection Mode',
-                ai_cfg_note: '* Your API Key stays secured on Google Apps Script and is never exposed on GitHub.',
-                ai_cfg_save: 'Save Settings',
                 ai_chip_1: '1-day photography & craft itinerary',
                 ai_chip_2: 'Decode Hue dialect “chi mô răng rứa”',
                 ai_chip_3: 'Dress code & etiquette at temples',
@@ -1363,18 +1322,8 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
         let currentRouteKey = 'imperial';
         let activeSpot = null;
         let chatHistory = [];
+        let isAiSending = false;
         let userCurrentCoords = null;
-
-        const savedAiConfig = JSON.parse(localStorage.getItem('huelocal_ai_config')) || {};
-        let aiConfig = {
-            mode: savedAiConfig.mode || 'proxy',
-            endpoint: (savedAiConfig.endpoint && !savedAiConfig.endpoint.includes('AKfycbyrO2J0Ck_-Wtw1zQC0Ty8y9PjOXC6rDfqWZOZvBYqPqt6RGFwLRX9KowCIPaSgu0yJ'))
-                ? savedAiConfig.endpoint
-                : DEFAULT_GAS_PROXY_URL,
-            apiKey: savedAiConfig.apiKey || '',
-            model: savedAiConfig.model || 'gemini-2.5-flash'
-        };
-        localStorage.setItem('huelocal_ai_config', JSON.stringify(aiConfig));
 
         let db = {
             bookings: JSON.parse(localStorage.getItem('huelocal_bookings')) || [],
@@ -1394,35 +1343,7 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             localStorage.setItem('huelocal_passport', JSON.stringify(db.passport));
         }
 
-        /* ================= AI COMPANION ================= */
-        function toggleAiSettings() {
-            document.getElementById('ai-settings-panel').classList.toggle('hidden');
-            document.getElementById('ai-mode').value = aiConfig.mode;
-            document.getElementById('ai-endpoint').value = aiConfig.endpoint || DEFAULT_GAS_PROXY_URL;
-            document.getElementById('ai-api-key').value = aiConfig.apiKey || '';
-            document.getElementById('ai-model').value = aiConfig.model || 'gemini-2.5-flash';
-            updateAiModeUI();
-        }
-
-        function updateAiModeUI() {
-            const mode = document.getElementById('ai-mode').value;
-            document.getElementById('proxy-url-box').classList.toggle('hidden', mode !== 'proxy');
-            document.getElementById('gemini-key-box').classList.toggle('hidden', mode !== 'gemini-direct');
-        }
-
-        function saveAiConfig() {
-            aiConfig = {
-                mode: document.getElementById('ai-mode').value,
-                endpoint: document.getElementById('ai-endpoint').value.trim() || DEFAULT_GAS_PROXY_URL,
-                apiKey: document.getElementById('ai-api-key').value.trim(),
-                model: document.getElementById('ai-model').value.trim() || 'gemini-2.5-flash'
-            };
-            localStorage.setItem('huelocal_ai_config', JSON.stringify(aiConfig));
-            document.getElementById('ai-status-pill').innerText =
-                aiConfig.mode === 'gemini-direct' ? `Direct · ${aiConfig.model}` : 'Apps Script Proxy';
-            document.getElementById('ai-settings-panel').classList.add('hidden');
-        }
-
+        /* ================= AUTO AI COMPANION ================= */
         function clearAiChat() {
             chatHistory = [];
             const resetMsg = currentLang === 'en'
@@ -1467,87 +1388,73 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             return id;
         }
 
-        async function callRealAi(history) {
+        async function callAutoAppsScriptAi(history) {
             const gpsInfo = userCurrentCoords ? `GPS: ${userCurrentCoords.lat.toFixed(5)}, ${userCurrentCoords.lon.toFixed(5)}.` : '';
             const passportContext = `Language: ${currentLang.toUpperCase()}. Passport: ${db.passport.holderName}, ${db.passport.points} HuePoints, ${db.passport.completedSpots.length}/${spotsData.length} stamps. ${gpsInfo}`;
 
-            if (aiConfig.mode === 'gemini-direct') {
-                if (!aiConfig.apiKey) {
-                    throw new Error(currentLang === 'en' ? 'Missing Gemini API Key in API Settings.' : 'Bạn chưa nhập Gemini API Key trong phần Cấu hình API.');
-                }
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(aiConfig.model)}:generateContent?key=${encodeURIComponent(aiConfig.apiKey)}`;
-                const contents = history.map(m => ({
-                    role: m.role === 'assistant' ? 'model' : 'user',
-                    parts: [{ text: m.content }]
-                }));
-
-                const res = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        systemInstruction: { parts: [{ text: `${AI_SYSTEM_PROMPT}\n${passportContext}` }] },
-                        contents
-                    })
-                });
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
-                return data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response from AI.';
-            }
-
-            const endpoint = aiConfig.endpoint || DEFAULT_GAS_PROXY_URL;
-            const res = await fetch(endpoint, {
+            const res = await fetch(HUELOCAL_GAS_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
-                    model: aiConfig.model,
+                    model: HUELOCAL_AI_MODEL,
                     systemPrompt: `${AI_SYSTEM_PROMPT}\n${passportContext}`,
                     messages: history
                 })
             });
+
             const rawText = await res.text();
             let data;
             try {
                 data = JSON.parse(rawText);
             } catch (_) {
-                throw new Error(currentLang === 'en' ? 'Invalid JSON response from Apps Script endpoint.' : 'Phản hồi từ Apps Script không phải JSON hợp lệ.');
+                throw new Error(currentLang === 'en' ? 'Invalid JSON response from Apps Script.' : 'Phản hồi từ Apps Script không phải JSON hợp lệ.');
             }
-            if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
-            return data.reply || data.text || 'No response.';
+            if (!res.ok || data.error) {
+                throw new Error(data.error || `HTTP ${res.status}`);
+            }
+            const reply = data.reply || data.text || data.answer;
+            if (!reply) throw new Error('Empty AI reply');
+            return reply;
         }
 
         function sendQuickPrompt(key) {
-            const promptText = quickPromptsMap[currentLang][key] || quickPromptsMap.vi[key];
+            const promptText = (quickPromptsMap[currentLang] && quickPromptsMap[currentLang][key]) || quickPromptsMap.vi[key];
             document.getElementById('ai-chat-input').value = promptText;
-            document.getElementById('ai-send-btn').click();
+            document.getElementById('ai-chat-form').requestSubmit();
         }
 
         async function handleAiChatSubmit(e) {
             e.preventDefault();
+            if (isAiSending) return;
+
             const input = document.getElementById('ai-chat-input');
             const sendBtn = document.getElementById('ai-send-btn');
             const userText = input.value.trim();
             if (!userText) return;
 
+            isAiSending = true;
+            sendBtn.disabled = true;
+            input.value = '';
+
             appendChatBubble('user', userText);
             chatHistory.push({ role: 'user', content: userText });
-            input.value = '';
-            sendBtn.disabled = true;
 
             const thinkingText = currentLang === 'en' ? 'Thinking...' : 'Đang suy nghĩ...';
             const loadingId = appendChatBubble('assistant', `<i class="fa-solid fa-circle-notch fa-spin mr-1.5 text-[#0D3322]"></i> ${thinkingText}`, true, true);
 
             try {
-                const reply = await callRealAi(chatHistory.slice(-10));
+                const reply = await callAutoAppsScriptAi(chatHistory.slice(-10));
                 document.getElementById(loadingId)?.remove();
                 appendChatBubble('assistant', reply);
                 chatHistory.push({ role: 'assistant', content: reply });
             } catch (err) {
                 document.getElementById(loadingId)?.remove();
                 const errHtml = currentLang === 'en'
-                    ? `Could not connect to API (${formatChatText(err.message)}). Click <strong>API Settings</strong> above to verify your Apps Script URL or API Key.`
-                    : `Chưa kết nối được API (${formatChatText(err.message)}). Bấm <strong>Cấu hình API</strong> ở góc trên để kiểm tra link Apps Script hoặc API Key.`;
+                    ? `AI connection error: ${formatChatText(err.message)}`
+                    : `Lỗi kết nối AI: ${formatChatText(err.message)}`;
                 appendChatBubble('assistant', errHtml, false, true);
             } finally {
+                isAiSending = false;
                 sendBtn.disabled = false;
                 input.focus();
             }
@@ -2005,6 +1912,11 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
                 }
             });
 
+            const statusPill = document.getElementById('ai-status-pill');
+            if (statusPill) {
+                statusPill.innerText = lang === 'en' ? 'Auto' : 'Tự động';
+            }
+
             renderExploreGrid(currentExploreFilter);
             renderPassport();
             selectRoute(currentRouteKey);
@@ -2025,6 +1937,12 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
         function handleContactSubmit(e) {
             e.preventDefault();
             const item = {
+                type: 'booking',
+                fullName: document.getElementById('contactName').value,
+                contact: document.getElementById('contactEmail').value,
+                date: document.getElementById('contactDate').value,
+                guests: document.getElementById('contactGuests').value,
+                message: `[HueLocal Pass] ` + (document.getElementById('contactMsg').value || ''),
                 "Ho Ten": document.getElementById('contactName').value,
                 "Lien He": document.getElementById('contactEmail').value,
                 "Ngay Di": document.getElementById('contactDate').value,
@@ -2033,9 +1951,9 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
                 "Thoi Gian": new Date().toLocaleString()
             };
 
-            fetch(SHEET_BEST_URL, {
+            fetch(HUELOCAL_GAS_URL, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(item)
             })
             .then(() => {
@@ -2067,10 +1985,15 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             db.partners.push(partnerItem);
             saveDB();
 
-            fetch(SHEET_BEST_URL, {
+            fetch(HUELOCAL_GAS_URL, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
+                    type: 'partner',
+                    bizName: partnerItem.bizName,
+                    category: partnerItem.type,
+                    contact: partnerItem.contact,
+                    note: 'Đăng ký tham gia mạng lưới HueLocal Pass',
                     "Ho Ten": `[ĐỐI TÁC B2B] ${partnerItem.bizName}`,
                     "Lien He": partnerItem.contact,
                     "Ngay Di": partnerItem.type,
@@ -2145,9 +2068,6 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
 
         window.addEventListener('DOMContentLoaded', () => {
             switchLang('vi');
-            document.getElementById('ai-status-pill').innerText =
-                aiConfig.mode === 'gemini-direct' ? `Direct · ${aiConfig.model}` : 'Apps Script Proxy';
-
             const params = new URLSearchParams(window.location.search);
             const qrParam = params.get('qr');
             if (qrParam && spotsData.some(s => s.id === qrParam)) {
