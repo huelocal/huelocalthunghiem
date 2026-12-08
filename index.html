@@ -55,7 +55,6 @@
 </head>
 <body class="bg-cream text-black font-sans antialiased selection:bg-terracotta selection:text-white relative">
 
-    <!-- Hình nền toàn trang giữ nguyên đường dẫn gốc -->
     <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div class="absolute inset-0 bg-cover bg-center opacity-100" style="background-image: url('hinhnen.png');"></div>
     </div>
@@ -87,7 +86,6 @@
                 </div>
             </a>
             
-            <!-- Menu điều hướng Desktop -->
             <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium">
                 <a href="#passport" class="nav-passport hover:text-[#0D3322] font-bold text-[#0D3322] transition">Hộ chiếu số</a>
                 <a href="#explore" class="nav-explore hover:text-[#0D3322] font-semibold text-black transition">QR Quest & Điểm đến</a>
@@ -98,7 +96,6 @@
                 <a href="#contact" class="nav-contact hover:text-[#0D3322] font-semibold text-black transition">Đặt trải nghiệm</a>
             </nav>
 
-            <!-- Mobile Hamburger Button -->
             <div class="flex items-center gap-3 lg:hidden">
                 <a href="#passport" class="bg-[#0D3322] text-[#F3C68F] text-xs font-bold px-3 py-1.5 rounded-full">
                     <i class="fa-solid fa-passport mr-1"></i><span id="mobile-pts-badge">0 pts</span>
@@ -109,7 +106,6 @@
             </div>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
         <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-[#0D3322]/10 px-6 py-4 space-y-3 text-sm font-semibold">
             <a href="#passport" onclick="toggleMobileMenu()" class="block nav-passport text-[#0D3322] font-bold">Hộ chiếu số (Digital Passport)</a>
             <a href="#explore" onclick="toggleMobileMenu()" class="block nav-explore text-black">QR Quest & Điểm đến</a>
@@ -121,7 +117,7 @@
         </div>
     </header>
 
-    <!-- DẢI ẢNH CHẠY NGANG MARQUEE (GIỮ NGUYÊN ĐƯỜNG DẪN ẢNH GỐC) -->
+    <!-- Marquee Strip -->
     <div class="relative overflow-hidden bg-[#0D3322] border-y border-[#F3C68F]/30 z-40 shadow-md">
         <div class="absolute left-0 top-0 bottom-0 z-30 bg-[#0D3322]/95 backdrop-blur px-4 flex items-center gap-2 border-r border-[#F3C68F]/30 shadow-2xl">
             <span class="text-xs font-black text-cream tracking-wider">huelocal <span class="text-[#F3C68F]">pass</span></span>
@@ -169,20 +165,18 @@
             </div>
         </div>
 
-        <!-- Khung Video Hero Section giữ nguyên đường dẫn -->
         <div class="container mx-auto max-w-3xl px-4 pt-6 relative z-10">
             <div class="p-3 bg-white/40 backdrop-blur-md rounded-[2.5rem] border-2 border-[#0D3322]/30 shadow-2xl">
                 <div class="rounded-[2rem] overflow-hidden border border-[#0D3322]/20 shadow-inner h-60 md:h-72 bg-black relative">
                     <video autoplay muted loop playsinline class="w-full h-full object-cover">
                         <source src="https://www.image2url.com/r2/default/videos/1794571156474-18403b42-fdde-459e-a8f3-1611d01943d7.mp4" type="video/mp4">
-                        Trình duyệt của bạn không hỗ trợ thẻ video.
                     </video>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 1. DIGITAL PASSPORT, HUEPOINT & BADGES -->
+    <!-- 1. DIGITAL PASSPORT -->
     <section id="passport" class="py-16 px-4 relative z-10">
         <div class="container mx-auto max-w-5xl">
             <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-[#0D3322]/20 space-y-8">
@@ -192,16 +186,13 @@
                         <h2 id="passport-title" class="font-serif text-2xl sm:text-3xl font-bold text-[#0D3322] mt-2">Hộ chiếu Trải nghiệm HueLocal Pass</h2>
                         <p id="passport-subtitle" class="text-xs sm:text-sm text-black/80 mt-1">Lưu giữ hành trình, dấu mốc văn hóa và đổi ưu đãi từ đối tác địa phương.</p>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="openPassportSetupModal()" id="passport-edit-btn" class="bg-cream hover:bg-[#0D3322]/10 text-[#0D3322] border border-[#0D3322]/20 px-4 py-2 rounded-xl text-xs font-bold transition">
-                            <i class="fa-solid fa-user-pen mr-1"></i> Cập nhật tên du khách
-                        </button>
-                    </div>
+                    <button onclick="openPassportSetupModal()" id="passport-edit-btn" class="bg-cream hover:bg-[#0D3322]/10 text-[#0D3322] border border-[#0D3322]/20 px-4 py-2 rounded-xl text-xs font-bold transition">
+                        <i class="fa-solid fa-user-pen mr-1"></i> Cập nhật tên du khách
+                    </button>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <!-- Thẻ Hộ chiếu số -->
-                    <div class="bg-[#0D3322] text-cream rounded-3xl p-6 shadow-xl border border-[#F3C68F]/40 flex flex-col justify-between space-y-6 relative overflow-hidden">
+                    <div class="bg-[#0D3322] text-cream rounded-3xl p-6 shadow-xl border border-[#F3C68F]/40 flex flex-col justify-between space-y-6">
                         <div class="flex justify-between items-start">
                             <div class="flex items-center gap-3">
                                 <img src="avthuelocal.jpg" alt="HueLocal Pass" class="w-11 h-11 rounded-xl object-cover border border-[#F3C68F]">
@@ -244,7 +235,6 @@
                         </div>
                     </div>
 
-                    <!-- Huy hiệu + Dấu mốc + Ưu đãi -->
                     <div class="lg:col-span-2 space-y-6">
                         <div class="bg-cream/80 rounded-2xl p-5 border border-[#0D3322]/15">
                             <h3 id="badges-heading" class="font-bold text-[#0D3322] text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
@@ -275,7 +265,7 @@
         </div>
     </section>
 
-    <!-- 2. CƠ CHẾ HOẠT ĐỘNG HUELOCAL PASS -->
+    <!-- 2. CƠ CHẾ HOẠT ĐỘNG -->
     <section id="about" class="py-14 px-4 bg-white/60 backdrop-blur-md relative z-10 border-y border-[#0D3322]/10">
         <div class="container mx-auto max-w-4xl">
             <div class="bg-white rounded-3xl p-8 shadow-xl border border-[#0D3322]/15 space-y-6">
@@ -307,7 +297,7 @@
         </div>
     </section>
 
-    <!-- 3. EXPLORE & QR QUEST SECTION (GIỮ NGUYÊN TOÀN BỘ 13 ẢNH ĐIỂM ĐẾN) -->
+    <!-- 3. EXPLORE & QR QUEST SECTION -->
     <section id="explore" class="py-20 px-4 bg-[#0D3322]/95 backdrop-blur-md text-cream relative z-10">
         <div class="container mx-auto">
             <div class="flex flex-col md:flex-row justify-between items-end mb-10">
@@ -366,79 +356,100 @@
         </div>
     </section>
 
-    <!-- 5. AI TRAVEL COMPANION & SMART CULTURAL TRANSLATOR -->
+    <!-- 5. REAL AI COMPANION CHAT (KHUNG HUELOCAL PASS) -->
     <section id="ai-companion" class="py-16 px-4 container mx-auto max-w-5xl relative z-10">
-        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border border-[#0D3322]/15 space-y-8">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#0D3322]/10 pb-5">
-                <div>
-                    <span id="ai-badge" class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full">AI Travel Companion & Cultural Translator</span>
-                    <h2 id="ai-title" class="font-serif text-2xl sm:text-3xl font-bold text-[#0D3322] mt-2">Trợ lý Lịch trình & Giải mã Văn hóa Huế</h2>
-                </div>
-                <span id="ai-disclaimer" class="text-[11px] bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-xl font-semibold">
-                    <i class="fa-solid fa-circle-info mr-1"></i> Nội dung gợi ý bởi AI – Vui lòng kiểm tra giờ mở cửa/giá vé tại điểm đến
-                </span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Gợi ý lịch trình -->
-                <div class="bg-cream/80 rounded-2xl p-6 border border-[#0D3322]/15 space-y-4">
-                    <h3 id="ai-planner-title" class="font-bold text-[#0D3322] text-base flex items-center gap-2">
-                        <i class="fa-solid fa-route"></i> Gợi ý tuyến khám phá cá nhân hóa
-                    </h3>
-                    <div class="grid grid-cols-2 gap-3 text-xs">
-                        <div>
-                            <label id="lbl-ai-dur" class="block font-bold text-[#0D3322] mb-1">Thời gian của bạn</label>
-                            <select id="ai-duration" class="w-full bg-white border border-[#0D3322]/20 rounded-xl px-3 py-2.5 font-semibold">
-                                <option value="half">Nửa ngày (4 tiếng)</option>
-                                <option value="full" selected>1 ngày trọn vẹn</option>
-                                <option value="two">2 ngày sống chậm</option>
-                            </select>
+        <div class="bg-[#0D3322] text-cream rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-[#F3C68F]/35 space-y-5">
+            <!-- Header khung AI -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/15 pb-4">
+                <div class="flex items-center gap-3">
+                    <img src="avthuelocal.jpg" alt="HueLocal AI" class="w-11 h-11 rounded-2xl object-cover border border-[#F3C68F]">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[10px] font-extrabold uppercase tracking-widest bg-[#F3C68F] text-[#0D3322] px-2.5 py-0.5 rounded-full">Live AI Companion</span>
+                            <span id="ai-status-pill" class="text-[11px] bg-white/10 text-cream/90 px-2.5 py-0.5 rounded-full">Đang dùng: Proxy / API</span>
                         </div>
-                        <div>
-                            <label id="lbl-ai-int" class="block font-bold text-[#0D3322] mb-1">Gu trải nghiệm</label>
-                            <select id="ai-interest" class="w-full bg-white border border-[#0D3322]/20 rounded-xl px-3 py-2.5 font-semibold">
-                                <option value="heritage">Di sản & Lịch sử</option>
-                                <option value="craft">Làng nghề & Thủ công</option>
-                                <option value="chill">Áo dài, Cà phê & Hoàng hôn</option>
-                            </select>
-                        </div>
+                        <h2 id="ai-title" class="font-serif text-xl sm:text-2xl font-bold text-white mt-1">AI Đồng hành & Giải mã Văn hóa Huế</h2>
                     </div>
-                    <button onclick="generateAiItinerary()" id="ai-gen-btn" class="w-full bg-[#0D3322] text-cream py-3 rounded-xl text-xs font-bold hover:bg-[#0D3322]/90 transition">
-                        <i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-[#F3C68F]"></i> Tạo gợi ý lộ trình QR Quest
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="toggleAiSettings()" class="bg-white/10 hover:bg-white/20 text-cream border border-white/20 px-3.5 py-2 rounded-xl text-xs font-bold transition">
+                        <i class="fa-solid fa-sliders mr-1 text-[#F3C68F]"></i> Cấu hình API
                     </button>
-                    <div id="ai-itinerary-output" class="bg-white rounded-xl p-4 border border-[#0D3322]/10 text-xs text-black leading-relaxed space-y-2">
-                        <div class="font-bold text-[#0D3322]">Gợi ý mẫu (1 ngày Di sản):</div>
-                        <ul class="list-disc pl-4 space-y-1">
-                            <li><strong>08:00:</strong> Đại Nội Huế (Quét QR #1 – nhận 30 HuePoints).</li>
-                            <li><strong>10:30:</strong> Cổ Lầu Cafe & Áo dài truyền thống (Quét QR #11/12 – nhận 55 HuePoints).</li>
-                            <li><strong>15:00:</strong> Chùa Thiên Mụ ngắm sông Hương (Quét QR #7 – nhận 25 HuePoints).</li>
-                        </ul>
+                    <button onclick="clearAiChat()" class="bg-white/10 hover:bg-white/20 text-cream border border-white/20 px-3.5 py-2 rounded-xl text-xs font-bold transition">
+                        <i class="fa-solid fa-rotate-left mr-1 text-[#F3C68F]"></i> Chat mới
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh cấu hình API (ẩn/hiện gọn gàng) -->
+            <div id="ai-settings-panel" class="hidden bg-black/30 rounded-2xl p-4 border border-[#F3C68F]/25 space-y-3 text-xs">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-[#F3C68F] font-bold mb-1">Chế độ kết nối</label>
+                        <select id="ai-mode" onchange="updateAiModeUI()" class="w-full bg-[#0D3322] text-white border border-white/20 rounded-xl px-3 py-2 font-semibold">
+                            <option value="proxy" selected>Proxy Server / Apps Script (Khuyên dùng)</option>
+                            <option value="gemini-direct">Gemini API trực tiếp (Test nhanh)</option>
+                        </select>
+                    </div>
+                    <div id="proxy-url-box">
+                        <label class="block text-[#F3C68F] font-bold mb-1">Endpoint URL (/api/chat hoặc GAS URL)</label>
+                        <input type="text" id="ai-endpoint" value="/api/chat" placeholder="https://.../exec hoặc /api/chat" class="w-full bg-white text-black rounded-xl px-3 py-2">
+                    </div>
+                    <div id="gemini-key-box" class="hidden">
+                        <label class="block text-[#F3C68F] font-bold mb-1">Gemini API Key (chỉ dùng test cá nhân)</label>
+                        <input type="password" id="ai-api-key" placeholder="AIza..." class="w-full bg-white text-black rounded-xl px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-[#F3C68F] font-bold mb-1">Model</label>
+                        <input type="text" id="ai-model" value="gemini-2.5-flash" class="w-full bg-white text-black rounded-xl px-3 py-2">
                     </div>
                 </div>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <span class="text-[11px] text-cream/75">* Nên gọi qua backend proxy để giấu API key thật trên production.</span>
+                    <button onclick="saveAiConfig()" class="bg-[#F3C68F] text-[#0D3322] px-4 py-1.5 rounded-xl font-extrabold">Lưu cấu hình</button>
+                </div>
+            </div>
 
-                <!-- Smart Cultural Translator -->
-                <div class="bg-cream/80 rounded-2xl p-6 border border-[#0D3322]/15 space-y-4">
-                    <h3 id="ai-trans-title" class="font-bold text-[#0D3322] text-base flex items-center gap-2">
-                        <i class="fa-solid fa-language"></i> Smart Cultural Translator (Từ điển văn hóa Huế)
-                    </h3>
-                    <p id="ai-trans-sub" class="text-xs text-black/75">Chọn từ ngữ hoặc quy tắc văn hóa địa phương để hiểu đúng ngữ cảnh khi trải nghiệm tại Huế:</p>
-                    <div class="flex flex-wrap gap-1.5">
-                        <button onclick="explainCultureTerm('chimorangrua')" class="bg-white hover:bg-[#0D3322] hover:text-white border border-[#0D3322]/20 px-3 py-1.5 rounded-full text-xs font-bold transition">Chi mô răng rứa</button>
-                        <button onclick="explainCultureTerm('nonbaitho')" class="bg-white hover:bg-[#0D3322] hover:text-white border border-[#0D3322]/20 px-3 py-1.5 rounded-full text-xs font-bold transition">Nón bài thơ</button>
-                        <button onclick="explainCultureTerm('hoagiay')" class="bg-white hover:bg-[#0D3322] hover:text-white border border-[#0D3322]/20 px-3 py-1.5 rounded-full text-xs font-bold transition">Hoa giấy Thanh Tiên</button>
-                        <button onclick="explainCultureTerm('ungxu')" class="bg-white hover:bg-[#0D3322] hover:text-white border border-[#0D3322]/20 px-3 py-1.5 rounded-full text-xs font-bold transition">Ứng xử tại Lăng/Chùa</button>
-                    </div>
-                    <div id="cultural-output" class="bg-white rounded-xl p-4 border border-[#0D3322]/10 text-xs text-black leading-relaxed space-y-1.5">
-                        <div class="font-bold text-[#0D3322]">“Chi mô răng rứa” (Phương ngữ Huế)</div>
-                        <p><strong>Nghĩa tiếng Việt phổ thông:</strong> Gì đâu, sao thế, như vậy à.</p>
-                        <p><strong>English context:</strong> Friendly Hue dialect expressions meaning “What / Where / How / Like that”, often used warmly in daily conversation.</p>
+            <!-- Gợi ý câu hỏi nhanh -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="sendQuickPrompt('Lên lịch trình 1 ngày khám phá Huế kết hợp làng nghề và quán cà phê yên tĩnh cho người thích chụp ảnh.')" class="bg-white/10 hover:bg-[#F3C68F] hover:text-[#0D3322] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15">
+                    Lịch trình 1 ngày chụp ảnh & làng nghề
+                </button>
+                <button onclick="sendQuickPrompt('Giải thích cụm từ “chi mô răng rứa” và gợi ý vài câu giao tiếp thân thiện bằng tiếng Huế cho khách du lịch.')" class="bg-white/10 hover:bg-[#F3C68F] hover:text-[#0D3322] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15">
+                    Giải mã “chi mô răng rứa”
+                </button>
+                <button onclick="sendQuickPrompt('Đi thăm Đại Nội, Chùa Thiên Mụ và lăng tẩm ở Huế cần lưu ý trang phục và ứng xử gì?')" class="bg-white/10 hover:bg-[#F3C68F] hover:text-[#0D3322] text-cream text-xs font-semibold px-3 py-1.5 rounded-full transition border border-white/15">
+                    Lưu ý ứng xử tại di tích & chùa
+                </button>
+            </div>
+
+            <!-- Khung hội thoại Chat -->
+            <div id="ai-chat-messages" class="bg-cream text-black rounded-2xl p-4 sm:p-5 h-80 overflow-y-auto space-y-3 border border-[#F3C68F]/40 shadow-inner">
+                <div class="flex items-start gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-[#0D3322] text-[#F3C68F] flex items-center justify-center text-xs font-black shrink-0 mt-0.5">AI</div>
+                    <div class="bg-white border border-[#0D3322]/15 rounded-2xl rounded-tl-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow-sm">
+                        Chào bạn, mình là <strong>AI Đồng hành HueLocal Pass</strong>. Bạn muốn lên lịch trình đi Huế theo số ngày/ngân sách/sở thích, hỏi chuyện văn hóa – ẩm thực – phương ngữ Huế, hay cần gợi ý tuyến quét QR để tích HuePoints?
                     </div>
                 </div>
             </div>
+
+            <!-- Ô nhập tin nhắn -->
+            <form onsubmit="handleAiChatSubmit(event)" class="flex items-center gap-2.5">
+                <input type="text" id="ai-chat-input" required placeholder="Hỏi AI về lịch trình Huế, văn hóa, quán ngon, cách đi lại..."
+                    class="flex-1 bg-cream text-black placeholder:text-black/50 rounded-2xl px-4 py-3.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#F3C68F]">
+                <button type="submit" id="ai-send-btn" class="bg-[#F3C68F] hover:opacity-95 text-[#0D3322] px-5 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition shadow-lg flex items-center gap-2 shrink-0">
+                    <span>Gửi</span> <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+
+            <p id="ai-disclaimer" class="text-[11px] text-cream/75 leading-snug">
+                * Nội dung do AI tạo ra nhằm hỗ trợ tham khảo trải nghiệm; giờ mở cửa, giá vé hoặc lịch trình thực tế tại từng điểm đến có thể thay đổi theo mùa/thời tiết.
+            </p>
         </div>
     </section>
 
-    <!-- 6. NHẬT KÝ HÀNH TRÌNH (GIỮ NGUYÊN TOÀN BỘ ẢNH GỐC) -->
+    <!-- 6. NHẬT KÝ HÀNH TRÌNH -->
     <section id="stories" class="py-16 px-4 container mx-auto relative z-10">
         <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
             <span id="stories-badge" class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full">Nhật ký hành trình</span>
@@ -485,7 +496,7 @@
         </div>
     </section>
 
-    <!-- 7. ĐỐI TÁC & HỆ SINH THÁI B2B2C (GIỮ NGUYÊN ẢNH & LINK RỒNG RẮN LÊN MÂY) -->
+    <!-- 7. ĐỐI TÁC -->
     <section id="partners" class="py-16 px-4 container mx-auto max-w-5xl relative z-10">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
             <div class="space-y-2">
@@ -529,7 +540,7 @@
         </div>
     </section>
 
-    <!-- 8. ĐẶT TRẢI NGHIỆM & KẾT NỐI ĐỐI TÁC (ĐỒNG BỘ SHEET.BEST) -->
+    <!-- 8. ĐẶT TRẢI NGHIỆM -->
     <section id="contact" class="py-16 px-4 container mx-auto max-w-3xl relative z-10">
         <div class="bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-2xl border border-[#0D3322]/15">
             <div class="text-center mb-8 space-y-2">
@@ -576,24 +587,21 @@
         </div>
     </section>
 
-    <!-- Video cuối trang giữ nguyên đường dẫn -->
     <section class="py-10 px-4 container mx-auto max-w-4xl relative z-10 text-center">
         <div class="rounded-3xl overflow-hidden shadow-2xl border border-[#0D3322]/15 bg-black">
             <video autoplay muted loop playsinline class="w-full h-auto object-cover max-h-[450px]">
                 <source src="https://www.image2url.com/r2/default/videos/1794484476290-624c01e7-5baf-4bac-9b2c-afe06e4761e5.mp4" type="video/mp4">
-                Trình duyệt của bạn không hỗ trợ thẻ video.
             </video>
         </div>
     </section>
 
-    <!-- Footer + Tuyên bố pháp lý chuẩn đề án -->
+    <!-- Footer -->
     <footer class="bg-[#0D3322] text-cream/90 border-t border-white/10 py-14 px-4 relative z-10">
         <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
             <div class="space-y-4">
                 <h3 class="text-2xl font-black text-white tracking-wider">HUE<span class="text-[#F3C68F]">LOCAL</span> PASS</h3>
                 <p id="footer-desc" class="text-xs leading-relaxed text-cream/80">Explore Hue. Collect Experiences. Live Local. Nền tảng hộ chiếu số kết nối và khám phá văn hóa bản địa Huế.</p>
                 
-                <!-- Giữ nguyên 2 mã QR liên hệ gốc -->
                 <div class="flex items-center gap-3 pt-1">
                     <div class="w-16 h-16 bg-white p-1 rounded-xl shadow border border-white/20">
                         <img src="wattap.PNG" alt="QR Code 1" class="w-full h-full object-contain">
@@ -634,7 +642,7 @@
         </div>
     </footer>
 
-    <!-- MODAL 1: CHI TIẾT ĐIỂM ĐẾN & NHIỆM VỤ QR QUEST -->
+    <!-- MODALS -->
     <div id="placeModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-7 text-black relative shadow-2xl space-y-4">
             <button onclick="closeModal('placeModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
@@ -663,7 +671,6 @@
         </div>
     </div>
 
-    <!-- MODAL 2: QUÉT / CHỌN MÃ QR CHECKPOINT -->
     <div id="qrScannerModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-7 text-black relative shadow-2xl space-y-5">
             <button onclick="closeModal('qrScannerModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
@@ -682,7 +689,6 @@
         </div>
     </div>
 
-    <!-- MODAL 3: THIẾT LẬP TÊN CHỦ HỘ CHIẾU -->
     <div id="passportSetupModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-7 text-black relative shadow-2xl space-y-4">
             <button onclick="closeModal('passportSetupModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
@@ -690,18 +696,17 @@
             <form onsubmit="savePassportProfile(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-bold text-[#0D3322] uppercase mb-1">Tên hiển thị trên hộ chiếu</label>
-                    <input type="text" id="inputHolderName" required placeholder="Ví dụ: Minh Đạt / Alex Nguyen" class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm">
+                    <input type="text" id="inputHolderName" required class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#0D3322] uppercase mb-1">Quốc tịch / Thành phố (tùy chọn)</label>
-                    <input type="text" id="inputHolderOrigin" placeholder="Ví dụ: Huế / Việt Nam / France" class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm">
+                    <input type="text" id="inputHolderOrigin" class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-sm">
                 </div>
                 <button type="submit" class="w-full bg-[#0D3322] text-cream py-3 rounded-xl text-xs font-bold">Lưu vào Hộ chiếu số</button>
             </form>
         </div>
     </div>
 
-    <!-- MODAL 4: ĐĂNG KÝ ĐỐI TÁC ĐỊA PHƯƠNG -->
     <div id="partnerModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-7 text-black relative shadow-2xl space-y-4">
             <button onclick="closeModal('partnerModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
@@ -730,7 +735,6 @@
         </div>
     </div>
 
-    <!-- MODAL 5: THÔNG TIN PHÁP LÝ & DỮ LIỆU -->
     <div id="legalModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-7 text-black relative shadow-2xl space-y-4">
             <button onclick="closeModal('legalModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
@@ -740,7 +744,6 @@
         </div>
     </div>
 
-    <!-- Admin Login Modal -->
     <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-8 text-black relative shadow-2xl">
             <button onclick="closeModal('adminLoginModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
@@ -760,7 +763,6 @@
         </div>
     </div>
 
-    <!-- Admin Dashboard Modal -->
     <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
         <div class="bg-cream rounded-3xl max-w-5xl w-full h-[90vh] flex flex-col text-black relative shadow-2xl overflow-hidden">
             <div class="bg-[#0D3322] text-white p-6 flex justify-between items-center">
@@ -816,167 +818,23 @@
         </div>
     </div>
 
-    <!-- JavaScript Application Logic -->
     <script>
         const SHEET_BEST_URL = 'https://api.sheetbest.com/sheets/b528dd02-deea-4083-a934-840b4872d09e';
 
         const spotsData = [
-            {
-                id: 'dainoi', qrCode: 'HL-QR-01', category: 'heritage', catLabel: 'Heritage', points: 30,
-                img: 'dainoi.jpg',
-                titleVi: 'Đại Nội Huế', titleEn: 'Hue Imperial Citadel',
-                descVi: 'Kinh thành triều Nguyễn với kiến trúc cung điện nguy nga, nơi lưu giữ dấu ấn lịch sử hàng trăm năm.',
-                descEn: 'The power center of the Nguyen Dynasty featuring magnificent palaces and royal heritage.',
-                address: '23 Đoàn Thị Điểm, TP. Huế',
-                mapQuery: 'Dai Noi Hue',
-                questVi: 'Cổng chính phía Nam dẫn vào Hoàng Thành Huế có tên là gì?',
-                optionsVi: ['Ngọ Môn', 'Hiển Nhơn', 'Chương Đức'],
-                answerIdx: 0
-            },
-            {
-                id: 'nonla', qrCode: 'HL-QR-02', category: 'craft', catLabel: 'Traditional Craft', points: 30,
-                img: 'nonla.jfif',
-                titleVi: 'Làng Nón Lá Tây Hồ', titleEn: 'Tay Ho Conical Hat Village',
-                descVi: 'Trải nghiệm chằm nón bài thơ xứ Huế, ngắm những chiếc nón lấp lánh thơ văn dưới ánh nắng sông Bồi.',
-                descEn: 'Experience weaving Hue’s iconic poetic conical hats glittering with verses under the sunlight.',
-                address: 'Làng Tây Hồ, xã Phú Hồ, Phú Vang, Huế',
-                mapQuery: 'Lang non la Tay Ho Hue',
-                questVi: 'Điểm đặc biệt của Nón Bài Thơ xứ Huế là gì?',
-                optionsVi: ['Soi lên nắng thấy hoa văn và thơ bên trong', 'Làm hoàn toàn bằng tre sơn đen', 'Chỉ dùng trong lễ hội đua thuyền'],
-                answerIdx: 0
-            },
-            {
-                id: 'huong', qrCode: 'HL-QR-03', category: 'craft', catLabel: 'Traditional Craft', points: 25,
-                img: 'huong.jfif',
-                titleVi: 'Làng Hương Thủy Xuân', titleEn: 'Thuy Xuan Incense Village',
-                descVi: 'Check-in rực rỡ sắc màu các chân hương xanh, đỏ, vàng và tự tay trải nghiệm làm hương trầm truyền thống.',
-                descEn: 'An ancient incense-making village with vibrant bundles spreading out under the morning sun.',
-                address: '84 Huyền Trân Công Chúa, TP. Huế',
-                mapQuery: 'Lang huong Thuy Xuan Hue',
-                questVi: 'Làng hương Thủy Xuân nằm trên tuyến đường dẫn tới di tích nổi tiếng nào?',
-                optionsVi: ['Lăng Tự Đức & Đồi Vọng Cảnh', 'Chùa Thiên Mụ', 'Phá Tam Giang'],
-                answerIdx: 0
-            },
-            {
-                id: 'khaidinh', qrCode: 'HL-QR-04', category: 'heritage', catLabel: 'Heritage', points: 30,
-                img: 'khaidinh.jfif',
-                titleVi: 'Lăng Khải Định', titleEn: 'Khai Dinh Tomb',
-                descVi: 'Công trình lăng tẩm độc đáo bậc nhất kết hợp tinh hoa kiến trúc Đông - Tây và nghệ thuật khảm sành sứ tinh xảo.',
-                descEn: 'A masterpiece of mosaic architecture blending unique Eastern and Western cultural traits.',
-                address: 'Thủy Bằng, Hương Thủy, Thừa Thiên Huế',
-                mapQuery: 'Lang Khai Dinh Hue',
-                questVi: 'Nghệ thuật trang trí nổi bật nhất bên trong cung Thiên Định (Lăng Khải Định) là gì?',
-                optionsVi: ['Khảm sành sứ và thủy tinh màu', 'Tranh lụa vẽ tay', 'Điêu khắc gỗ mít nguyên khối'],
-                answerIdx: 0
-            },
-            {
-                id: 'tamgiang', qrCode: 'HL-QR-05', category: 'hidden', catLabel: 'Hidden Gem', points: 35,
-                img: 'tamgiang.jfif',
-                titleVi: 'Đầm phá Tam Giang', titleEn: 'Tam Giang Lagoon',
-                descVi: 'Đầm nước lợ lớn nhất Đông Nam Á, nơi ngắm hoàng hôn buông xuống đẹp đến nao lòng trên những chài lưới mưu sinh.',
-                descEn: 'The largest brackish water lagoon in Southeast Asia, famous for breathtaking sunsets.',
-                address: 'Quảng Điền / Phú Vang, Thừa Thiên Huế',
-                mapQuery: 'Pha Tam Giang Hue',
-                questVi: 'Thời điểm lý tưởng nhất để săn ảnh hoàng hôn và trải nghiệm chài lưới tại phá Tam Giang là khi nào?',
-                optionsVi: ['16:30 – 18:00 chiều', '11:30 – 13:00 trưa', '21:00 – 22:00 tối'],
-                answerIdx: 0
-            },
-            {
-                id: 'vongcanh', qrCode: 'HL-QR-06', category: 'hidden', catLabel: 'Hidden Gem', points: 25,
-                img: 'doivongcanh.jfif',
-                titleVi: 'Đồi Vọng Cảnh', titleEn: 'Vong Canh Hill',
-                descVi: 'Điểm ngắm hoàng hôn tuyệt đẹp bên dòng sông Hương, rợp bóng thông xanh và lăng tẩm ẩn hiện.',
-                descEn: 'A breathtaking sunset spot by the Perfume River surrounded by pine hills.',
-                address: 'Đồi Vọng Cảnh, Điện Biên Phủ, TP. Huế',
-                mapQuery: 'Doi Vong Canh Hue',
-                questVi: 'Từ đỉnh Đồi Vọng Cảnh, bạn có thể nhìn thẳng xuống đoạn uốn lượn nổi tiếng của dòng sông nào?',
-                optionsVi: ['Sông Hương', 'Sông Bồ', 'Sông Truồi'],
-                answerIdx: 0
-            },
-            {
-                id: 'thienmu', qrCode: 'HL-QR-07', category: 'heritage', catLabel: 'Heritage', points: 25,
-                img: 'thienmu.jfif',
-                titleVi: 'Chùa Thiên Mụ', titleEn: 'Thien Mu Pagoda',
-                descVi: 'Ngôi cổ tự linh thiêng bên dòng sông Hương thơ mộng, biểu tượng cổ kính gắn liền với văn hóa tâm linh xứ Huế.',
-                descEn: 'An ancient sacred pagoda by the poetic Perfume River, an enduring spiritual symbol of Hue.',
-                address: 'Đồi Hà Khê, phường Hương Long, TP. Huế',
-                mapQuery: 'Chua Thien Mu Hue',
-                questVi: 'Ngọn tháp 7 tầng mang tính biểu tượng trước cổng Chùa Thiên Mụ tên là gì?',
-                optionsVi: ['Tháp Phước Duyên', 'Tháp Thiên Bảo', 'Tháp Linh Mụ'],
-                answerIdx: 0
-            },
-            {
-                id: 'minhmang', qrCode: 'HL-QR-08', category: 'heritage', catLabel: 'Heritage', points: 30,
-                img: 'minhmang.jfif',
-                titleVi: 'Lăng Minh Mạng', titleEn: 'Minh Mang Tomb',
-                descVi: 'Công trình lăng tẩm uy nghi, hài hòa tuyệt mỹ giữa kiến trúc cung đình thâm nghiêm và thiên nhiên sơn thủy hữu tình.',
-                descEn: 'A majestic royal tomb harmoniously blending solemn imperial architecture with picturesque nature.',
-                address: 'Xã Hương Thọ, thành phố Huế',
-                mapQuery: 'Lang Minh Mang Hue',
-                questVi: 'Bố cục kiến trúc của Lăng Minh Mạng nổi bật nhờ đặc điểm gì?',
-                optionsVi: ['Đối xứng nghiêm ngặt trên trục thần đạo', 'Xây dựng hoàn toàn bằng đá hoa cương', 'Nằm trên đỉnh núi Bạch Mã'],
-                answerIdx: 0
-            },
-            {
-                id: 'andinh', qrCode: 'HL-QR-09', category: 'heritage', catLabel: 'Heritage', points: 25,
-                img: 'andinh.jfif',
-                titleVi: 'Cung An Định', titleEn: 'An Dinh Palace',
-                descVi: 'Dinh thự hoàng gia mang phong cách kiến trúc châu Âu kết hợp truyền thống Á Đông đầy lãng mạn và cổ kính.',
-                descEn: 'A romantic royal mansion blending European and traditional Asian architectural styles.',
-                address: '179 Phan Đình Phùng, TP. Huế',
-                mapQuery: 'Cung An Dinh Hue',
-                questVi: 'Tòa lầu chính còn bảo tồn nhiều bích họa tinh xảo bên trong Cung An Định là gì?',
-                optionsVi: ['Lầu Khải Tường', 'Điện Thái Hòa', 'Lầu Ngũ Phụng'],
-                answerIdx: 0
-            },
-            {
-                id: 'hoagiay', qrCode: 'HL-QR-10', category: 'craft', catLabel: 'Traditional Craft', points: 35,
-                img: 'hoagiay.jfif',
-                titleVi: 'Làng hoa giấy Thanh Tiên', titleEn: 'Thanh Tien Paper Flower Village',
-                descVi: 'Làng nghề làm hoa giấy truyền thống hơn 300 năm tuổi, nổi tiếng với những cành hoa rực rỡ sắc màu.',
-                descEn: 'A traditional paper flower crafting village over 300 years old in Hue.',
-                address: 'Làng Thanh Tiên, xã Phú Mậu, TP. Huế',
-                mapQuery: 'Lang hoa giay Thanh Tien Hue',
-                questVi: 'Loài hoa nào thường được nghệ nhân Thanh Tiên chế tác nhiều nhất để trưng bày nghệ thuật?',
-                optionsVi: ['Hoa sen giấy', 'Hoa đào giấy', 'Hoa hướng dương giấy'],
-                answerIdx: 0
-            },
-            {
-                id: 'colau', qrCode: 'HL-QR-11', category: 'experience', catLabel: 'Experiential Activities', points: 25,
-                img: 'colau.jpg',
-                titleVi: 'Cổ Lầu Cafe', titleEn: 'Co Lau Cafe',
-                descVi: 'Không gian cà phê mang đậm dấu ấn hoài cổ, nơi thưởng thức hương vị trà và cà phê đậm chất Huế xưa.',
-                descEn: 'A nostalgic cafe space serving traditional Hue tea and coffee.',
-                address: 'Khu vực nội thành TP. Huế',
-                mapQuery: 'Co Lau Cafe Hue',
-                questVi: 'Check-in tại Cổ Lầu Cafe mang lại cảm hứng chủ đạo nào cho du khách?',
-                optionsVi: ['Không gian kiến trúc cổ kính, thư thái', 'Trung tâm mua sắm hiện đại', 'Khu vui chơi thể thao dưới nước'],
-                answerIdx: 0
-            },
-            {
-                id: 'aodai', qrCode: 'HL-QR-12', category: 'experience', catLabel: 'Experiential Activities', points: 30,
-                img: 'tiemaodaicolau.jpg',
-                titleVi: 'Tiệm Áo Dài Cổ Lầu', titleEn: 'Co Lau Traditional Ao Dai',
-                descVi: 'Không gian cho thuê và trải nghiệm áo dài truyền thống, lưu giữ những khung hình hoài niệm đậm chất Cố đô.',
-                descEn: 'A traditional ao dai rental space capturing nostalgic ancient capital portraits.',
-                address: 'TP. Huế',
-                mapQuery: 'Hue City Vietnam',
-                questVi: 'Trang phục truyền thống gắn liền với danh xưng “Kinh đô Áo dài” của Việt Nam là gì?',
-                optionsVi: ['Áo dài ngũ thân & áo dài truyền thống Huế', 'Áo tứ thân', 'Áo bà ba'],
-                answerIdx: 0
-            },
-            {
-                id: 'thuytien', qrCode: 'HL-QR-13', category: 'hidden', catLabel: 'Hidden Gem', points: 25,
-                img: 'thuytien.jfif',
-                titleVi: 'Hồ Thủy Tiên', titleEn: 'Thuy Tien Lake',
-                descVi: 'Không gian rừng thông Thiên An yên tĩnh với kiến trúc tượng rồng độc đáo thu hút du khách khám phá.',
-                descEn: 'A serene pine forest area on Thien An Hill famous for its iconic dragon sculpture.',
-                address: 'Đồi Thiên An, xã Thủy Bằng, TP. Huế',
-                mapQuery: 'Ho Thuy Tien Hue',
-                questVi: 'Hồ Thủy Tiên nằm trong khu vực sinh thái rừng thông nổi tiếng nào của Huế?',
-                optionsVi: ['Đồi Thiên An', 'Núi Ngự Bình', 'Rừng ngập mặn Rú Chá'],
-                answerIdx: 0
-            }
+            { id: 'dainoi', qrCode: 'HL-QR-01', category: 'heritage', catLabel: 'Heritage', points: 30, img: 'dainoi.jpg', titleVi: 'Đại Nội Huế', titleEn: 'Hue Imperial Citadel', descVi: 'Kinh thành triều Nguyễn với kiến trúc cung điện nguy nga, nơi lưu giữ dấu ấn lịch sử hàng trăm năm.', descEn: 'The power center of the Nguyen Dynasty featuring magnificent palaces and royal heritage.', address: '23 Đoàn Thị Điểm, TP. Huế', mapQuery: 'Dai Noi Hue', questVi: 'Cổng chính phía Nam dẫn vào Hoàng Thành Huế có tên là gì?', optionsVi: ['Ngọ Môn', 'Hiển Nhơn', 'Chương Đức'], answerIdx: 0 },
+            { id: 'nonla', qrCode: 'HL-QR-02', category: 'craft', catLabel: 'Traditional Craft', points: 30, img: 'nonla.jfif', titleVi: 'Làng Nón Lá Tây Hồ', titleEn: 'Tay Ho Conical Hat Village', descVi: 'Trải nghiệm chằm nón bài thơ xứ Huế, ngắm những chiếc nón lấp lánh thơ văn dưới ánh nắng sông Bồi.', descEn: 'Experience weaving Hue’s iconic poetic conical hats glittering with verses under the sunlight.', address: 'Làng Tây Hồ, xã Phú Hồ, Phú Vang, Huế', mapQuery: 'Lang non la Tay Ho Hue', questVi: 'Điểm đặc biệt của Nón Bài Thơ xứ Huế là gì?', optionsVi: ['Soi lên nắng thấy hoa văn và thơ bên trong', 'Làm hoàn toàn bằng tre sơn đen', 'Chỉ dùng trong lễ hội đua thuyền'], answerIdx: 0 },
+            { id: 'huong', qrCode: 'HL-QR-03', category: 'craft', catLabel: 'Traditional Craft', points: 25, img: 'huong.jfif', titleVi: 'Làng Hương Thủy Xuân', titleEn: 'Thuy Xuan Incense Village', descVi: 'Check-in rực rỡ sắc màu các chân hương xanh, đỏ, vàng và tự tay trải nghiệm làm hương trầm truyền thống.', descEn: 'An ancient incense-making village with vibrant bundles spreading out under the morning sun.', address: '84 Huyền Trân Công Chúa, TP. Huế', mapQuery: 'Lang huong Thuy Xuan Hue', questVi: 'Làng hương Thủy Xuân nằm trên tuyến đường dẫn tới di tích nổi tiếng nào?', optionsVi: ['Lăng Tự Đức & Đồi Vọng Cảnh', 'Chùa Thiên Mụ', 'Phá Tam Giang'], answerIdx: 0 },
+            { id: 'khaidinh', qrCode: 'HL-QR-04', category: 'heritage', catLabel: 'Heritage', points: 30, img: 'khaidinh.jfif', titleVi: 'Lăng Khải Định', titleEn: 'Khai Dinh Tomb', descVi: 'Công trình lăng tẩm độc đáo bậc nhất kết hợp tinh hoa kiến trúc Đông - Tây và nghệ thuật khảm sành sứ tinh xảo.', descEn: 'A masterpiece of mosaic architecture blending unique Eastern and Western cultural traits.', address: 'Thủy Bằng, Hương Thủy, Thừa Thiên Huế', mapQuery: 'Lang Khai Dinh Hue', questVi: 'Nghệ thuật trang trí nổi bật nhất bên trong cung Thiên Định (Lăng Khải Định) là gì?', optionsVi: ['Khảm sành sứ và thủy tinh màu', 'Tranh lụa vẽ tay', 'Điêu khắc gỗ mít nguyên khối'], answerIdx: 0 },
+            { id: 'tamgiang', qrCode: 'HL-QR-05', category: 'hidden', catLabel: 'Hidden Gem', points: 35, img: 'tamgiang.jfif', titleVi: 'Đầm phá Tam Giang', titleEn: 'Tam Giang Lagoon', descVi: 'Đầm nước lợ lớn nhất Đông Nam Á, nơi ngắm hoàng hôn buông xuống đẹp đến nao lòng trên những chài lưới mưu sinh.', descEn: 'The largest brackish water lagoon in Southeast Asia, famous for breathtaking sunsets.', address: 'Quảng Điền / Phú Vang, Thừa Thiên Huế', mapQuery: 'Pha Tam Giang Hue', questVi: 'Thời điểm lý tưởng nhất để săn ảnh hoàng hôn và trải nghiệm chài lưới tại phá Tam Giang là khi nào?', optionsVi: ['16:30 – 18:00 chiều', '11:30 – 13:00 trưa', '21:00 – 22:00 tối'], answerIdx: 0 },
+            { id: 'vongcanh', qrCode: 'HL-QR-06', category: 'hidden', catLabel: 'Hidden Gem', points: 25, img: 'doivongcanh.jfif', titleVi: 'Đồi Vọng Cảnh', titleEn: 'Vong Canh Hill', descVi: 'Điểm ngắm hoàng hôn tuyệt đẹp bên dòng sông Hương, rợp bóng thông xanh và lăng tẩm ẩn hiện.', descEn: 'A breathtaking sunset spot by the Perfume River surrounded by pine hills.', address: 'Đồi Vọng Cảnh, Điện Biên Phủ, TP. Huế', mapQuery: 'Doi Vong Canh Hue', questVi: 'Từ đỉnh Đồi Vọng Cảnh, bạn có thể nhìn thẳng xuống đoạn uốn lượn nổi tiếng của dòng sông nào?', optionsVi: ['Sông Hương', 'Sông Bồ', 'Sông Truồi'], answerIdx: 0 },
+            { id: 'thienmu', qrCode: 'HL-QR-07', category: 'heritage', catLabel: 'Heritage', points: 25, img: 'thienmu.jfif', titleVi: 'Chùa Thiên Mụ', titleEn: 'Thien Mu Pagoda', descVi: 'Ngôi cổ tự linh thiêng bên dòng sông Hương thơ mộng, biểu tượng cổ kính gắn liền với văn hóa tâm linh xứ Huế.', descEn: 'An ancient sacred pagoda by the poetic Perfume River, an enduring spiritual symbol of Hue.', address: 'Đồi Hà Khê, phường Hương Long, TP. Huế', mapQuery: 'Chua Thien Mu Hue', questVi: 'Ngọn tháp 7 tầng mang tính biểu tượng trước cổng Chùa Thiên Mụ tên là gì?', optionsVi: ['Tháp Phước Duyên', 'Tháp Thiên Bảo', 'Tháp Linh Mụ'], answerIdx: 0 },
+            { id: 'minhmang', qrCode: 'HL-QR-08', category: 'heritage', catLabel: 'Heritage', points: 30, img: 'minhmang.jfif', titleVi: 'Lăng Minh Mạng', titleEn: 'Minh Mang Tomb', descVi: 'Công trình lăng tẩm uy nghi, hài hòa tuyệt mỹ giữa kiến trúc cung đình thâm nghiêm và thiên nhiên sơn thủy hữu tình.', descEn: 'A majestic royal tomb harmoniously blending solemn imperial architecture with picturesque nature.', address: 'Xã Hương Thọ, thành phố Huế', mapQuery: 'Lang Minh Mang Hue', questVi: 'Bố cục kiến trúc của Lăng Minh Mạng nổi bật nhờ đặc điểm gì?', optionsVi: ['Đối xứng nghiêm ngặt trên trục thần đạo', 'Xây dựng hoàn toàn bằng đá hoa cương', 'Nằm trên đỉnh núi Bạch Mã'], answerIdx: 0 },
+            { id: 'andinh', qrCode: 'HL-QR-09', category: 'heritage', catLabel: 'Heritage', points: 25, img: 'andinh.jfif', titleVi: 'Cung An Định', titleEn: 'An Dinh Palace', descVi: 'Dinh thự hoàng gia mang phong cách kiến trúc châu Âu kết hợp truyền thống Á Đông đầy lãng mạn và cổ kính.', descEn: 'A romantic royal mansion blending European and traditional Asian architectural styles.', address: '179 Phan Đình Phùng, TP. Huế', mapQuery: 'Cung An Dinh Hue', questVi: 'Tòa lầu chính còn bảo tồn nhiều bích họa tinh xảo bên trong Cung An Định là gì?', optionsVi: ['Lầu Khải Tường', 'Điện Thái Hòa', 'Lầu Ngũ Phụng'], answerIdx: 0 },
+            { id: 'hoagiay', qrCode: 'HL-QR-10', category: 'craft', catLabel: 'Traditional Craft', points: 35, img: 'hoagiay.jfif', titleVi: 'Làng hoa giấy Thanh Tiên', titleEn: 'Thanh Tien Paper Flower Village', descVi: 'Làng nghề làm hoa giấy truyền thống hơn 300 năm tuổi, nổi tiếng với những cành hoa rực rỡ sắc màu.', descEn: 'A traditional paper flower crafting village over 300 years old in Hue.', address: 'Làng Thanh Tiên, xã Phú Mậu, TP. Huế', mapQuery: 'Lang hoa giay Thanh Tien Hue', questVi: 'Loài hoa nào thường được nghệ nhân Thanh Tiên chế tác nhiều nhất để trưng bày nghệ thuật?', optionsVi: ['Hoa sen giấy', 'Hoa đào giấy', 'Hoa hướng dương giấy'], answerIdx: 0 },
+            { id: 'colau', qrCode: 'HL-QR-11', category: 'experience', catLabel: 'Experiential Activities', points: 25, img: 'colau.jpg', titleVi: 'Cổ Lầu Cafe', titleEn: 'Co Lau Cafe', descVi: 'Không gian cà phê mang đậm dấu ấn hoài cổ, nơi thưởng thức hương vị trà và cà phê đậm chất Huế xưa.', descEn: 'A nostalgic cafe space serving traditional Hue tea and coffee.', address: 'Khu vực nội thành TP. Huế', mapQuery: 'Co Lau Cafe Hue', questVi: 'Check-in tại Cổ Lầu Cafe mang lại cảm hứng chủ đạo nào cho du khách?', optionsVi: ['Không gian kiến trúc cổ kính, thư thái', 'Trung tâm mua sắm hiện đại', 'Khu vui chơi thể thao dưới nước'], answerIdx: 0 },
+            { id: 'aodai', qrCode: 'HL-QR-12', category: 'experience', catLabel: 'Experiential Activities', points: 30, img: 'tiemaodaicolau.jpg', titleVi: 'Tiệm Áo Dài Cổ Lầu', titleEn: 'Co Lau Traditional Ao Dai', descVi: 'Không gian cho thuê và trải nghiệm áo dài truyền thống, lưu giữ những khung hình hoài niệm đậm chất Cố đô.', descEn: 'A traditional ao dai rental space capturing nostalgic ancient capital portraits.', address: 'TP. Huế', mapQuery: 'Hue City Vietnam', questVi: 'Trang phục truyền thống gắn liền với danh xưng “Kinh đô Áo dài” của Việt Nam là gì?', optionsVi: ['Áo dài ngũ thân & áo dài truyền thống Huế', 'Áo tứ thân', 'Áo bà ba'], answerIdx: 0 },
+            { id: 'thuytien', qrCode: 'HL-QR-13', category: 'hidden', catLabel: 'Hidden Gem', points: 25, img: 'thuytien.jfif', titleVi: 'Hồ Thủy Tiên', titleEn: 'Thuy Tien Lake', descVi: 'Không gian rừng thông Thiên An yên tĩnh với kiến trúc tượng rồng độc đáo thu hút du khách khám phá.', descEn: 'A serene pine forest area on Thien An Hill famous for its iconic dragon sculpture.', address: 'Đồi Thiên An, xã Thủy Bằng, TP. Huế', mapQuery: 'Ho Thuy Tien Hue', questVi: 'Hồ Thủy Tiên nằm trong khu vực sinh thái rừng thông nổi tiếng nào của Huế?', optionsVi: ['Đồi Thiên An', 'Núi Ngự Bình', 'Rừng ngập mặn Rú Chá'], answerIdx: 0 }
         ];
 
         const badgesConfig = [
@@ -991,8 +849,20 @@
             { id: 'r2', pts: 100, title: 'Tặng 1 cành Hoa giấy Thanh Tiên / Quà lưu niệm', code: 'HUECRAFT100' }
         ];
 
+        const AI_SYSTEM_PROMPT = `Bạn là Trợ lý AI Đồng hành của HueLocal Pass (Explore Hue. Collect Experiences. Live Local.).
+Hãy tư vấn tự nhiên, hữu ích, rõ ràng về du lịch, di tích, làng nghề, quán cà phê/không gian trải nghiệm, phương ngữ/văn hóa Huế và cách tích điểm HuePoints trên HueLocal Pass.
+Nếu người dùng hỏi ngoài phạm vi hoặc cần kiểm tra thực tế (giờ mở cửa, giá vé, thời tiết, tình trạng chỗ), hãy nhắc ngắn gọn rằng họ nên xác nhận lại trực tiếp tại điểm đến/đối tác.`;
+
         let currentLang = 'vi';
         let activeSpot = null;
+        let chatHistory = [];
+
+        let aiConfig = JSON.parse(localStorage.getItem('huelocal_ai_config')) || {
+            mode: 'proxy',
+            endpoint: '/api/chat',
+            apiKey: '',
+            model: 'gemini-2.5-flash'
+        };
 
         let db = {
             bookings: JSON.parse(localStorage.getItem('huelocal_bookings')) || [],
@@ -1010,6 +880,149 @@
             localStorage.setItem('huelocal_bookings', JSON.stringify(db.bookings));
             localStorage.setItem('huelocal_partners', JSON.stringify(db.partners));
             localStorage.setItem('huelocal_passport', JSON.stringify(db.passport));
+        }
+
+        function toggleAiSettings() {
+            document.getElementById('ai-settings-panel').classList.toggle('hidden');
+            document.getElementById('ai-mode').value = aiConfig.mode;
+            document.getElementById('ai-endpoint').value = aiConfig.endpoint || '/api/chat';
+            document.getElementById('ai-api-key').value = aiConfig.apiKey || '';
+            document.getElementById('ai-model').value = aiConfig.model || 'gemini-2.5-flash';
+            updateAiModeUI();
+        }
+
+        function updateAiModeUI() {
+            const mode = document.getElementById('ai-mode').value;
+            document.getElementById('proxy-url-box').classList.toggle('hidden', mode !== 'proxy');
+            document.getElementById('gemini-key-box').classList.toggle('hidden', mode !== 'gemini-direct');
+        }
+
+        function saveAiConfig() {
+            aiConfig = {
+                mode: document.getElementById('ai-mode').value,
+                endpoint: document.getElementById('ai-endpoint').value.trim(),
+                apiKey: document.getElementById('ai-api-key').value.trim(),
+                model: document.getElementById('ai-model').value.trim() || 'gemini-2.5-flash'
+            };
+            localStorage.setItem('huelocal_ai_config', JSON.stringify(aiConfig));
+            document.getElementById('ai-status-pill').innerText =
+                aiConfig.mode === 'gemini-direct' ? `Trực tiếp · ${aiConfig.model}` : `Proxy · ${aiConfig.endpoint || '/api/chat'}`;
+            document.getElementById('ai-settings-panel').classList.add('hidden');
+        }
+
+        function clearAiChat() {
+            chatHistory = [];
+            document.getElementById('ai-chat-messages').innerHTML = `
+                <div class="flex items-start gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-[#0D3322] text-[#F3C68F] flex items-center justify-center text-xs font-black shrink-0 mt-0.5">AI</div>
+                    <div class="bg-white border border-[#0D3322]/15 rounded-2xl rounded-tl-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow-sm">
+                        Đã làm mới cuộc trò chuyện. Bạn muốn hỏi gì về Huế hoặc HueLocal Pass tiếp nào?
+                    </div>
+                </div>
+            `;
+        }
+
+        function appendChatBubble(role, text, isLoading = false) {
+            const box = document.getElementById('ai-chat-messages');
+            const id = isLoading ? 'ai-loading-bubble' : 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+            const isUser = role === 'user';
+
+            const escaped = text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+
+            const html = isUser
+                ? `<div id="${id}" class="flex items-start justify-end gap-2.5">
+                    <div class="bg-[#0D3322] text-cream rounded-2xl rounded-tr-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow">${escaped}</div>
+                   </div>`
+                : `<div id="${id}" class="flex items-start gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-[#0D3322] text-[#F3C68F] flex items-center justify-center text-xs font-black shrink-0 mt-0.5">AI</div>
+                    <div class="bg-white border border-[#0D3322]/15 rounded-2xl rounded-tl-none px-4 py-3 text-xs sm:text-sm leading-relaxed max-w-[85%] shadow-sm">${escaped}</div>
+                   </div>`;
+
+            box.insertAdjacentHTML('beforeend', html);
+            box.scrollTop = box.scrollHeight;
+            return id;
+        }
+
+        async function callRealAi(history) {
+            const passportContext = `Thông tin hộ chiếu hiện tại: ${db.passport.holderName}, ${db.passport.points} HuePoints, ${db.passport.completedSpots.length}/${spotsData.length} điểm đã đóng dấu.`;
+
+            if (aiConfig.mode === 'gemini-direct') {
+                if (!aiConfig.apiKey) {
+                    throw new Error('Bạn chưa nhập Gemini API Key trong phần "Cấu hình API".');
+                }
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(aiConfig.model)}:generateContent?key=${encodeURIComponent(aiConfig.apiKey)}`;
+                const contents = history.map(m => ({
+                    role: m.role === 'assistant' ? 'model' : 'user',
+                    parts: [{ text: m.content }]
+                }));
+
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        systemInstruction: { parts: [{ text: `${AI_SYSTEM_PROMPT}\n${passportContext}` }] },
+                        contents
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+                return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Không nhận được phản hồi từ AI.';
+            }
+
+            const endpoint = aiConfig.endpoint || '/api/chat';
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    model: aiConfig.model,
+                    systemPrompt: `${AI_SYSTEM_PROMPT}\n${passportContext}`,
+                    messages: history
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+            return data.reply || data.text || data.candidates?.[0]?.content?.parts?.[0]?.text || 'Không nhận được phản hồi.';
+        }
+
+        async function sendQuickPrompt(promptText) {
+            document.getElementById('ai-chat-input').value = promptText;
+            document.getElementById('ai-send-btn').click();
+        }
+
+        async function handleAiChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('ai-chat-input');
+            const sendBtn = document.getElementById('ai-send-btn');
+            const userText = input.value.trim();
+            if (!userText) return;
+
+            appendChatBubble('user', userText);
+            chatHistory.push({ role: 'user', content: userText });
+            input.value = '';
+            sendBtn.disabled = true;
+
+            const loadingId = appendChatBubble('assistant', '<i class="fa-solid fa-circle-notch fa-spin mr-1.5 text-[#0D3322]"></i> Đang suy nghĩ...', true);
+
+            try {
+                const reply = await callRealAi(chatHistory.slice(-10));
+                document.getElementById(loadingId)?.remove();
+                appendChatBubble('assistant', reply);
+                chatHistory.push({ role: 'assistant', content: reply });
+            } catch (err) {
+                document.getElementById(loadingId)?.remove();
+                appendChatBubble(
+                    'assistant',
+                    `Chưa kết nối được API (${err.message}). Bấm <strong>Cấu hình API</strong> ở góc trên để kiểm tra Endpoint Proxy hoặc nhập Gemini API Key test.`
+                );
+            } finally {
+                sendBtn.disabled = false;
+                input.focus();
+            }
         }
 
         function renderExploreGrid(filter = 'all') {
@@ -1215,27 +1228,9 @@
         }
 
         const routesData = {
-            imperial: {
-                name: 'Tuyến Di sản & Sông Hương',
-                desc: 'Kết nối các biểu tượng hoàng cung, chùa cổ và không gian áo dài dọc đôi bờ sông Hương.',
-                stops: ['dainoi', 'colau', 'aodai', 'thienmu'],
-                mapUrl: 'https://maps.google.com/maps?q=Dai%20Noi%20Hue&t=&z=14&ie=UTF8&iwloc=&output=embed',
-                gmaps: 'https://www.google.com/maps/dir/Dai+Noi+Hue/Chua+Thien+Mu+Hue'
-            },
-            craft: {
-                name: 'Tuyến Làng nghề thủ công',
-                desc: 'Trải nghiệm làm hương trầm, chằm nón bài thơ và làm hoa giấy Thanh Tiên cùng nghệ nhân.',
-                stops: ['huong', 'nonla', 'hoagiay'],
-                mapUrl: 'https://maps.google.com/maps?q=Lang%20huong%20Thuy%20Xuan%20Hue&t=&z=13&ie=UTF8&iwloc=&output=embed',
-                gmaps: 'https://www.google.com/maps/dir/Lang+huong+Thuy+Xuan+Hue/Lang+hoa+giay+Thanh+Tien+Hue'
-            },
-            chill: {
-                name: 'Tuyến Hoàng hôn & Bản địa',
-                desc: 'Khám phá những góc thiên nhiên yên bình từ đồi thông Thiên An đến đầm phá Tam Giang.',
-                stops: ['vongcanh', 'thuytien', 'tamgiang'],
-                mapUrl: 'https://maps.google.com/maps?q=Doi%20Vong%20Canh%20Hue&t=&z=13&ie=UTF8&iwloc=&output=embed',
-                gmaps: 'https://www.google.com/maps/dir/Doi+Vong+Canh+Hue/Pha+Tam+Giang+Hue'
-            }
+            imperial: { name: 'Tuyến Di sản & Sông Hương', desc: 'Kết nối các biểu tượng hoàng cung, chùa cổ và không gian áo dài dọc đôi bờ sông Hương.', stops: ['dainoi', 'colau', 'aodai', 'thienmu'], mapUrl: 'https://maps.google.com/maps?q=Dai%20Noi%20Hue&t=&z=14&ie=UTF8&iwloc=&output=embed', gmaps: 'https://www.google.com/maps/dir/Dai+Noi+Hue/Chua+Thien+Mu+Hue' },
+            craft: { name: 'Tuyến Làng nghề thủ công', desc: 'Trải nghiệm làm hương trầm, chằm nón bài thơ và làm hoa giấy Thanh Tiên cùng nghệ nhân.', stops: ['huong', 'nonla', 'hoagiay'], mapUrl: 'https://maps.google.com/maps?q=Lang%20huong%20Thuy%20Xuan%20Hue&t=&z=13&ie=UTF8&iwloc=&output=embed', gmaps: 'https://www.google.com/maps/dir/Lang+huong+Thuy+Xuan+Hue/Lang+hoa+giay+Thanh+Tien+Hue' },
+            chill: { name: 'Tuyến Hoàng hôn & Bản địa', desc: 'Khám phá những góc thiên nhiên yên bình từ đồi thông Thiên An đến đầm phá Tam Giang.', stops: ['vongcanh', 'thuytien', 'tamgiang'], mapUrl: 'https://maps.google.com/maps?q=Doi%20Vong%20Canh%20Hue&t=&z=13&ie=UTF8&iwloc=&output=embed', gmaps: 'https://www.google.com/maps/dir/Doi+Vong+Canh+Hue/Pha+Tam+Giang+Hue' }
         };
 
         function selectRoute(routeKey) {
@@ -1245,17 +1240,14 @@
                 b.className = 'route-btn bg-cream text-[#0D3322] border border-[#0D3322]/20 px-3.5 py-2 rounded-xl text-xs font-bold';
             });
             const activeRouteBtn = document.getElementById('btn-route-' + routeKey);
-            if (activeRouteBtn) {
-                activeRouteBtn.className = 'route-btn bg-[#0D3322] text-cream px-3.5 py-2 rounded-xl text-xs font-bold';
-            }
+            if (activeRouteBtn) activeRouteBtn.className = 'route-btn bg-[#0D3322] text-cream px-3.5 py-2 rounded-xl text-xs font-bold';
 
             document.getElementById('route-name').innerText = r.name;
             document.getElementById('route-desc').innerText = r.desc;
             document.getElementById('hue-map-iframe').src = r.mapUrl;
             document.getElementById('route-gmaps-link').href = r.gmaps;
 
-            const stopsEl = document.getElementById('route-stops');
-            stopsEl.innerHTML = r.stops.map((id, idx) => {
+            document.getElementById('route-stops').innerHTML = r.stops.map((id, idx) => {
                 const s = spotsData.find(item => item.id === id);
                 if (!s) return '';
                 return `
@@ -1272,65 +1264,6 @@
 
         function focusMapSpot(query) {
             document.getElementById('hue-map-iframe').src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-        }
-
-        function generateAiItinerary() {
-            const dur = document.getElementById('ai-duration').value;
-            const interest = document.getElementById('ai-interest').value;
-            const out = document.getElementById('ai-itinerary-output');
-
-            const plans = {
-                'half-heritage': ['08:00: Đại Nội Huế (QR-01 · +30 pts)', '10:15: Cung An Định (QR-09 · +25 pts)'],
-                'full-heritage': ['08:00: Đại Nội Huế (QR-01 · +30 pts)', '10:30: Cổ Lầu Cafe & Áo dài (QR-11/12 · +55 pts)', '15:00: Lăng Khải Định & Chùa Thiên Mụ (+55 pts)'],
-                'two-heritage': ['Ngày 1: Đại Nội – Cung An Định – Chùa Thiên Mụ', 'Ngày 2: Lăng Minh Mạng – Lăng Khải Định – Đồi Vọng Cảnh'],
-                'half-craft': ['08:30: Làng Hương Thủy Xuân (QR-03 · +25 pts)', '10:00: Làng Nón Lá Tây Hồ (QR-02 · +30 pts)'],
-                'full-craft': ['08:30: Làng Hương Thủy Xuân (+25 pts)', '10:30: Làng Nón Lá Tây Hồ (+30 pts)', '14:30: Làng Hoa Giấy Thanh Tiên (+35 pts)'],
-                'two-craft': ['Ngày 1: Làng Hương Thủy Xuân – Đồi Vọng Cảnh – Cổ Lầu', 'Ngày 2: Làng Nón Tây Hồ – Làng Hoa Giấy Thanh Tiên – Phá Tam Giang'],
-                'half-chill': ['15:30: Đồi Vọng Cảnh (QR-06 · +25 pts)', '17:00: Phá Tam Giang ngắm hoàng hôn (QR-05 · +35 pts)'],
-                'full-chill': ['09:00: Cổ Lầu Cafe & Áo dài truyền thống (+55 pts)', '14:30: Hồ Thủy Tiên & Đồi Thiên An (+25 pts)', '17:00: Hoàng hôn Phá Tam Giang (+35 pts)'],
-                'two-chill': ['Ngày 1: Áo dài Cổ Lầu – Đại Nội – Chùa Thiên Mụ', 'Ngày 2: Hồ Thủy Tiên – Đồi Vọng Cảnh – Phá Tam Giang']
-            };
-
-            const list = plans[`${dur}-${interest}`] || plans['full-heritage'];
-            out.innerHTML = `
-                <div class="font-bold text-[#0D3322]">Lộ trình gợi ý từ AI Travel Companion:</div>
-                <ul class="list-disc pl-4 space-y-1">
-                    ${list.map(item => `<li>${item}</li>`).join('')}
-                </ul>
-                <div class="text-[11px] text-black/60 pt-1 italic">* Gợi ý tự động bởi AI – Hãy kiểm tra thời tiết và giờ mở cửa từng điểm trước khi khởi hành.</div>
-            `;
-        }
-
-        function explainCultureTerm(key) {
-            const terms = {
-                chimorangrua: {
-                    title: '“Chi mô răng rứa” (Phương ngữ Huế)',
-                    vi: 'Cụm từ hỏi thân mật đặc trưng của người Huế: “chi” (gì), “mô” (đâu), “răng” (sao), “rứa” (thế/vậy).',
-                    en: 'Signature Hue dialect words meaning “What / Where / Why / Like that”, reflecting warm local hospitality.'
-                },
-                nonbaitho: {
-                    title: 'Nón Bài Thơ xứ Huế',
-                    vi: 'Loại nón lá mỏng nhẹ của làng Tây Hồ, khi soi dưới ánh nắng sẽ hiện lên những câu thơ và hình ảnh cầu Trường Tiền, núi Ngự.',
-                    en: 'Hue’s poetic conical hat crafted with hidden verses and local motifs visible when held up to sunlight.'
-                },
-                hoagiay: {
-                    title: 'Hoa giấy Thanh Tiên (Hơn 300 năm tuổi)',
-                    vi: 'Nghề thủ công làm hoa bằng giấy nhuộm màu tự nhiên từ lá cây, gắn liền với tín ngưỡng thờ cúng và nghệ thuật dân gian Huế.',
-                    en: 'Over 300-year-old traditional paper flower craft dyed with natural plant pigments in Thanh Tien village.'
-                },
-                ungxu: {
-                    title: 'Quy tắc ứng xử tại Di tích & Chùa Huế',
-                    vi: 'Nên mặc trang phục lịch sự (qua đầu gối, kín vai) khi vào Đại Nội, Lăng tẩm và Chùa Thiên Mụ; giữ trật tự và không chạm vào hiện vật cổ.',
-                    en: 'Dress modestly (shoulders and knees covered) at royal tombs, pagodas, and the Imperial Citadel; respect quiet spaces and artifacts.'
-                }
-            };
-            const item = terms[key];
-            if (!item) return;
-            document.getElementById('cultural-output').innerHTML = `
-                <div class="font-bold text-[#0D3322]">${item.title}</div>
-                <p><strong>Tiếng Việt:</strong> ${item.vi}</p>
-                <p><strong>English:</strong> ${item.en}</p>
-            `;
         }
 
         function openLegalModal(type) {
@@ -1514,6 +1447,8 @@
             renderExploreGrid('all');
             renderPassport();
             selectRoute('imperial');
+            document.getElementById('ai-status-pill').innerText =
+                aiConfig.mode === 'gemini-direct' ? `Trực tiếp · ${aiConfig.model}` : `Proxy · ${aiConfig.endpoint || '/api/chat'}`;
 
             const params = new URLSearchParams(window.location.search);
             const qrParam = params.get('qr');
