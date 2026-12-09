@@ -581,7 +581,8 @@
             </form>
         </div>
     </section>
-        <!-- Team Members Section -->
+
+    <!-- Team Members Section -->
     <section id="team" class="py-20 px-4 bg-white/80 backdrop-blur-md border-t border-[#0D3322]/10 relative z-10">
         <div class="container mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
@@ -626,7 +627,8 @@
             </div>
         </div>
     </section>
-<!-- Ảnh căn giữa sau phần giới thiệu thành viên -->
+
+    <!-- Ảnh căn giữa sau phần giới thiệu thành viên -->
     <section class="py-12 px-4 flex justify-center items-center relative z-10">
         <div class="w-full max-w-3xl flex justify-center">
             <img src="anhemlocal.jpg" alt="HueLocal Centered Image" class="w-full h-auto object-cover rounded-3xl shadow-2xl border border-[#0D3322]/20">
@@ -859,6 +861,7 @@
     <script>
         const HUELOCAL_GAS_URL = 'https://script.google.com/macros/s/AKfycbxFK9x2pwir1xUUfj9Rr73WA6bpA_foyRVQyu1fKtwdzb4PRkMg2OXWpM9QKNXC67rsPQ/exec';
         const HUELOCAL_AI_MODEL = 'gemini-3.5-flash';
+        const PASSPORT_QR_IMAGE_SRC = 'ins.PNG'; // <-- Đổi thành tên file ảnh QR riêng của bạn
 
         const i18n = {
             vi: {
@@ -1756,9 +1759,10 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
                 : `${p.completedSpots.length} / ${spotsData.length} cột mốc`;
             const pointsText = `${p.points} HuePoints`;
 
-            const [logoImg, citadelImg] = await Promise.all([
+            const [logoImg, citadelImg, customQrImg] = await Promise.all([
                 loadImageForCanvas('avthuelocal.jpg'),
-                loadImageForCanvas('dainoi.jpg')
+                loadImageForCanvas('dainoi.jpg'),
+                loadImageForCanvas(PASSPORT_QR_IMAGE_SRC)
             ]);
 
             const canvas = document.createElement('canvas');
@@ -1908,7 +1912,22 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             ctx.lineTo(rightX + pageW - 56, pad + 215);
             ctx.stroke();
 
-            drawQrPatternBox(ctx, rightX + 76, pad + 265, 250, p.code + p.holderName);
+            const qrX = rightX + 76;
+            const qrY = pad + 265;
+            const qrSize = 250;
+            if (customQrImg) {
+                ctx.save();
+                ctx.fillStyle = '#FFFFFF';
+                drawPassportRoundedRect(ctx, qrX - 14, qrY - 14, qrSize + 28, qrSize + 28, 18);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(13, 51, 34, 0.2)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.drawImage(customQrImg, qrX, qrY, qrSize, qrSize);
+                ctx.restore();
+            } else {
+                drawQrPatternBox(ctx, qrX, qrY, qrSize, p.code + p.holderName);
+            }
 
             ctx.fillStyle = '#0D3322';
             ctx.font = 'bold 21px "Plus Jakarta Sans", sans-serif';
