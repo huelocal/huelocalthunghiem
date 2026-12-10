@@ -699,6 +699,14 @@
                     <span class="text-xs font-black uppercase text-[#0D3322]"><i class="fa-solid fa-qrcode mr-1.5"></i> <span data-i18n="modal_quest_heading">Nhiệm vụ QR tại điểm</span></span>
                     <span id="placeQrCodeText" class="text-[11px] font-mono bg-white px-2 py-0.5 rounded border border-[#0D3322]/20">HL-QR-01</span>
                 </div>
+                <div id="placeInviteBox" class="space-y-2.5">
+                    <p id="placeInviteText" class="text-xs font-semibold text-[#0D3322] leading-relaxed">
+                        Mời bạn trải nghiệm địa điểm và quét mã QR tại địa điểm để tham gia. Sau khi tới địa điểm đó quét mã QR thì sẽ hiện lên câu hỏi, trả lời đúng sẽ được tích điểm.
+                    </p>
+                    <button type="button" onclick="goToQrScanner()" class="w-full bg-[#0D3322] text-[#F3C68F] py-3 rounded-xl text-xs font-extrabold hover:opacity-95 transition shadow flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-camera"></i> <span data-i18n="modal_scan_qr_btn">Mở camera quét mã QR tại địa điểm</span>
+                    </button>
+                </div>
                 <p id="placeQuestQuestion" class="text-xs font-semibold text-black"></p>
                 <div id="placeQuestOptions" class="space-y-2"></div>
                 <div id="placeQuestFeedback" class="text-xs font-bold hidden"></div>
@@ -716,14 +724,12 @@
             <button onclick="closeModal('qrScannerModal')" class="absolute top-5 right-5 text-black/40 hover:text-black text-xl"><i class="fa-solid fa-xmark"></i></button>
             <div>
                 <span class="text-[11px] font-extrabold uppercase bg-[#0D3322]/10 text-[#0D3322] px-3 py-1 rounded-full">QR Checkpoint</span>
-                <h3 data-i18n="qr_modal_title" class="font-serif text-2xl font-bold text-[#0D3322] mt-2">Quét / Chọn mã QR điểm đến</h3>
-                <p data-i18n="qr_modal_desc" class="text-xs text-black/75 mt-1">Chọn điểm bạn đang có mặt để mở câu hỏi thử thách và đóng dấu vào hộ chiếu số.</p>
+                <h3 data-i18n="qr_modal_title" class="font-serif text-2xl font-bold text-[#0D3322] mt-2">Quét mã QR tại địa điểm</h3>
+                <p data-i18n="qr_modal_desc" class="text-xs text-black/75 mt-1">Mời bạn trải nghiệm địa điểm và quét mã QR tại địa điểm để tham gia. Sau khi quét mã QR tại điểm, câu hỏi thử thách sẽ hiện lên để bạn trả lời và tích điểm.</p>
             </div>
             <div class="space-y-3">
-                <label data-i18n="qr_modal_label" class="block text-xs font-bold text-[#0D3322] uppercase">Điểm trải nghiệm</label>
-                <select id="qrSpotSelect" class="w-full bg-cream border border-[#0D3322]/20 rounded-xl px-4 py-3 text-xs font-bold text-black"></select>
-                <button onclick="launchSelectedQrQuest()" class="w-full bg-[#0D3322] text-cream py-3.5 rounded-xl text-xs font-bold hover:bg-[#0D3322]/90 transition shadow">
-                    <i class="fa-solid fa-qrcode mr-1.5 text-[#F3C68F]"></i> <span data-i18n="qr_modal_btn">Mở nhiệm vụ QR & Đóng dấu hộ chiếu</span>
+                <button type="button" onclick="goToQrScanner()" class="w-full bg-[#0D3322] text-cream py-3.5 rounded-xl text-xs font-bold hover:bg-[#0D3322]/90 transition shadow">
+                    <i class="fa-solid fa-camera mr-1.5 text-[#F3C68F]"></i> <span data-i18n="qr_modal_btn">Mở camera quét mã QR</span>
                 </button>
             </div>
         </div>
@@ -983,12 +989,12 @@
                 footer_team: 'Nhóm phát triển: Nguyễn Phan Hoài Bảo, Phạm Gia Hiếu, Ngô Hoàng Minh Đạt (Cố vấn: Dương Thị Hồng Phúc).',
                 admin_portal_btn: 'Quản trị viên (CMS Portal)',
                 modal_quest_heading: 'Nhiệm vụ QR tại điểm',
+                modal_scan_qr_btn: 'Mở camera quét mã QR tại địa điểm',
                 modal_book_here: 'Đặt trải nghiệm tại điểm này →',
                 btn_close: 'Đóng',
-                qr_modal_title: 'Quét / Chọn mã QR điểm đến',
-                qr_modal_desc: 'Chọn điểm bạn đang có mặt để mở câu hỏi thử thách và đóng dấu vào hộ chiếu số.',
-                qr_modal_label: 'Điểm trải nghiệm',
-                qr_modal_btn: 'Mở nhiệm vụ QR & Đóng dấu hộ chiếu',
+                qr_modal_title: 'Quét mã QR tại địa điểm',
+                qr_modal_desc: 'Mời bạn trải nghiệm địa điểm và quét mã QR tại địa điểm để tham gia. Sau khi quét mã QR tại điểm, câu hỏi thử thách sẽ hiện lên để bạn trả lời và tích điểm.',
+                qr_modal_btn: 'Mở camera quét mã QR',
                 setup_modal_title: 'Cá nhân hóa Hộ chiếu số',
                 setup_modal_name: 'Tên hiển thị trên hộ chiếu',
                 setup_modal_origin: 'Quốc tịch / Thành phố (tùy chọn)',
@@ -1120,12 +1126,12 @@
                 footer_team: 'Core Team: Nguyen Phan Hoai Bao, Pham Gia Hieu, Ngo Hoang Minh Dat (Advisor: Duong Thi Hong Phuc).',
                 admin_portal_btn: 'CMS Admin Portal',
                 modal_quest_heading: 'Checkpoint QR Quest',
+                modal_scan_qr_btn: 'Open Camera to Scan On-Site QR',
                 modal_book_here: 'Book an experience here →',
                 btn_close: 'Close',
-                qr_modal_title: 'Scan / Select Destination QR',
-                qr_modal_desc: 'Select the checkpoint you are visiting to unlock its cultural quiz and stamp your passport.',
-                qr_modal_label: 'Experience Checkpoint',
-                qr_modal_btn: 'Launch QR Quest & Stamp Passport',
+                qr_modal_title: 'Scan On-Site Destination QR',
+                qr_modal_desc: 'Please experience the destination and scan the on-site QR code to join. Once scanned, the challenge question will appear for you to answer and earn points.',
+                qr_modal_btn: 'Open QR Scanner Camera',
                 setup_modal_title: 'Personalize Digital Passport',
                 setup_modal_name: 'Display Name on Passport',
                 setup_modal_origin: 'Nationality / City (optional)',
@@ -1312,6 +1318,22 @@
             }
         ];
 
+        const QR_CODE_ALIAS = {
+            'HL-QR-01': 'dainoi',
+            'HL-QR-02': 'nonla',
+            'HL-QR-03': 'huong',
+            'HL-QR-04': 'khaidinh',
+            'HL-QR-05': 'tamgiang',
+            'HL-QR-06': 'vongcanh',
+            'HL-QR-07': 'thienmu',
+            'HL-QR-08': 'minhmang',
+            'HL-QR-09': 'andinh',
+            'HL-QR-10': 'hoagiay',
+            'HL-QR-11': 'colau',
+            'HL-QR-12': 'aodai',
+            'HL-QR-13': 'thuytien'
+        };
+
         const badgesConfig = [
             { id: 'b1', icon: '🏯', nameVi: 'Người yêu Di sản', nameEn: 'Heritage Lover', reqVi: 'Hoàn thành 2 điểm Di tích', reqEn: 'Complete 2 Heritage spots', check: (done) => done.filter(id => ['dainoi','khaidinh','thienmu','minhmang','andinh'].includes(id)).length >= 2 },
             { id: 'b2', icon: '🎨', nameVi: 'Bạn của Nghệ nhân', nameEn: 'Artisan Friend', reqVi: 'Hoàn thành 2 điểm Làng nghề', reqEn: 'Complete 2 Craft spots', check: (done) => done.filter(id => ['nonla','huong','hoagiay'].includes(id)).length >= 2 },
@@ -1395,6 +1417,18 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             localStorage.setItem('huelocal_bookings', JSON.stringify(db.bookings));
             localStorage.setItem('huelocal_partners', JSON.stringify(db.partners));
             localStorage.setItem('huelocal_passport', JSON.stringify(db.passport));
+        }
+
+        function resolveSpotFromParam(qrParam) {
+            if (!qrParam) return null;
+            const upper = String(qrParam).trim().toUpperCase();
+            if (QR_CODE_ALIAS[upper]) return QR_CODE_ALIAS[upper];
+            const lower = String(qrParam).trim().toLowerCase();
+            return spotsData.some(s => s.id === lower) ? lower : null;
+        }
+
+        function goToQrScanner() {
+            window.location.href = `qr-scan.html?lang=${currentLang}`;
         }
 
         /* ================= AUTO AI COMPANION ================= */
@@ -1518,21 +1552,12 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
         function renderExploreGrid(filter = currentExploreFilter) {
             currentExploreFilter = filter;
             const grid = document.getElementById('explore-grid');
-            const select = document.getElementById('qrSpotSelect');
             grid.innerHTML = '';
-            if (select) select.innerHTML = '';
 
             spotsData.forEach(spot => {
                 const title = currentLang === 'en' ? spot.titleEn : spot.titleVi;
                 const desc = currentLang === 'en' ? spot.descEn : spot.descVi;
                 const catLabel = currentLang === 'en' ? spot.catLabelEn : spot.catLabelVi;
-
-                if (select) {
-                    const opt = document.createElement('option');
-                    opt.value = spot.id;
-                    opt.textContent = `[${spot.qrCode}] ${title} (+${spot.points} pts)`;
-                    select.appendChild(opt);
-                }
 
                 if (filter !== 'all' && spot.category !== filter) return;
 
@@ -1540,11 +1565,11 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
                 const doneBadgeText = currentLang === 'en' ? 'Stamped' : 'Đã đóng dấu';
                 const actionText = isDone
                     ? (currentLang === 'en' ? 'Review →' : 'Xem lại →')
-                    : (currentLang === 'en' ? 'Start Quest →' : 'Làm nhiệm vụ →');
+                    : (currentLang === 'en' ? 'Scan QR on-site →' : 'Quét QR tại điểm →');
 
                 const card = document.createElement('div');
                 card.className = `explore-card ${spot.category} bg-white/10 border ${isDone ? 'border-[#F3C68F]' : 'border-white/20'} rounded-3xl p-5 hover:border-[#F3C68F] transition cursor-pointer group flex flex-col justify-between`;
-                card.onclick = () => openPlaceDetail(spot.id);
+                card.onclick = () => openPlaceDetail(spot.id, false);
                 card.innerHTML = `
                     <div>
                         <div class="h-44 rounded-2xl bg-cover bg-center mb-4 relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-300" style="background-image: url('${spot.img}');">
@@ -2056,8 +2081,8 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             const sContainer = document.getElementById('stamps-list');
             if (p.completedSpots.length === 0) {
                 const emptyText = currentLang === 'en'
-                    ? 'No stamps collected yet. Click “Scan QR” or select any checkpoint below to start!'
-                    : 'Chưa có dấu mốc nào. Hãy bấm “Quét QR” hoặc chọn một điểm bên dưới để bắt đầu!';
+                    ? 'No stamps collected yet. Click “Scan QR” or visit any checkpoint below to scan its on-site QR code!'
+                    : 'Chưa có dấu mốc nào. Hãy bấm “Quét QR” hoặc tới một điểm bên dưới để quét mã QR tại địa điểm!';
                 sContainer.innerHTML = `<span class="text-black/60 italic">${emptyText}</span>`;
             } else {
                 sContainer.innerHTML = p.completedSpots.map(id => {
@@ -2101,7 +2126,7 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function openPlaceDetail(spotId) {
+        function openPlaceDetail(spotId, unlockedByQr = false) {
             const spot = spotsData.find(s => s.id === spotId);
             if (!spot) return;
             activeSpot = spot;
@@ -2118,19 +2143,33 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             document.getElementById('placeDesc').innerText = desc;
             document.querySelector('#placeAddress span').innerText = spot.address;
             document.getElementById('placeQrCodeText').innerText = spot.qrCode;
-            document.getElementById('placeQuestQuestion').innerText = questQ;
 
+            const inviteBox = document.getElementById('placeInviteBox');
+            const inviteText = document.getElementById('placeInviteText');
+            const qEl = document.getElementById('placeQuestQuestion');
             const isDone = db.passport.completedSpots.includes(spot.id);
             const feedback = document.getElementById('placeQuestFeedback');
             const optContainer = document.getElementById('placeQuestOptions');
 
             if (isDone) {
+                inviteBox.classList.add('hidden');
+                qEl.innerText = '';
                 optContainer.innerHTML = '';
                 feedback.className = 'text-xs font-bold text-emerald-700 block';
                 feedback.innerHTML = currentLang === 'en'
                     ? `<i class="fa-solid fa-circle-check mr-1"></i> You have already completed this quest and earned +${spot.points} HuePoints!`
                     : `<i class="fa-solid fa-circle-check mr-1"></i> Bạn đã hoàn thành nhiệm vụ này và nhận +${spot.points} HuePoints vào hộ chiếu!`;
+            } else if (!unlockedByQr) {
+                inviteBox.classList.remove('hidden');
+                inviteText.innerText = currentLang === 'en'
+                    ? 'Please experience this destination and scan the on-site QR code to join. Once you arrive and scan the QR code, the question will appear for you to answer and earn points.'
+                    : 'Mời bạn trải nghiệm địa điểm và quét mã QR tại địa điểm để tham gia. Sau khi tới địa điểm đó quét mã QR thì sẽ hiện lên câu hỏi, trả lời đúng sẽ được tích điểm.';
+                qEl.innerText = '';
+                optContainer.innerHTML = '';
+                feedback.className = 'text-xs font-bold hidden';
             } else {
+                inviteBox.classList.add('hidden');
+                qEl.innerText = questQ;
                 feedback.className = 'text-xs font-bold hidden';
                 optContainer.innerHTML = options.map((opt, idx) => `
                     <button onclick="submitQuestAnswer(${idx})" class="w-full text-left bg-white hover:bg-[#0D3322] hover:text-white border border-[#0D3322]/20 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition">
@@ -2178,13 +2217,7 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
         }
 
         function openQrScannerModal() {
-            document.getElementById('qrScannerModal').classList.remove('hidden');
-        }
-
-        function launchSelectedQrQuest() {
-            const spotId = document.getElementById('qrSpotSelect').value;
-            closeModal('qrScannerModal');
-            openPlaceDetail(spotId);
+            goToQrScanner();
         }
 
         function openPassportSetupModal() {
@@ -2567,9 +2600,9 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
         window.addEventListener('DOMContentLoaded', () => {
             switchLang('vi');
             const params = new URLSearchParams(window.location.search);
-            const qrParam = params.get('qr');
-            if (qrParam && spotsData.some(s => s.id === qrParam)) {
-                openPlaceDetail(qrParam);
+            const matchedSpotId = resolveSpotFromParam(params.get('qr'));
+            if (matchedSpotId) {
+                openPlaceDetail(matchedSpotId, true);
             }
         });
     </script>
