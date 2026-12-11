@@ -52,6 +52,31 @@
         .animate-marquee:hover {
             animation-play-state: paused;
         }
+        /* Khóa cứng ảnh nền banner đặt tour du lịch xanh */
+.green-cta-banner {
+  position: relative;
+  overflow: hidden;
+  background-color: #0D3322;
+  /* Ảnh nhỏ dành cho mobile (mặc định) */
+  background-image:
+    linear-gradient(180deg, rgba(9, 36, 24, 0.78) 0%, rgba(9, 36, 24, 0.88) 100%),
+    url("green-cta-mobile.jpg");
+  background-size: cover, cover !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+}
+
+@media (min-width: 768px) {
+  .green-cta-banner {
+    /* Ảnh dài/ngang dành cho máy tính */
+    background-image:
+      linear-gradient(90deg, rgba(9, 36, 24, 0.84) 0%, rgba(9, 36, 24, 0.62) 55%, rgba(9, 36, 24, 0.78) 100%),
+      url("green-cta-desktop.jpg");
+    background-size: cover, cover !important;
+    background-position: center, center !important;
+    background-repeat: no-repeat, no-repeat !important;
+  }
+}
     </style>
 </head>
 <body class="bg-cream text-black font-sans antialiased selection:bg-terracotta selection:text-white relative">
@@ -321,21 +346,21 @@
                 </div>
 
                 <!-- 3. Liên hệ đặt tour du lịch xanh trải nghiệm -->
-                <div class="bg-[#0D3322] text-cream rounded-3xl p-6 sm:p-8 border border-[#F3C68F]/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                    <div class="space-y-2 max-w-2xl">
-                        <span class="text-[11px] font-extrabold uppercase tracking-widest bg-[#F3C68F] text-[#0D3322] px-3 py-1 rounded-full" data-i18n="greenCtaBadge">Đặt trải nghiệm cùng HueLocal</span>
-                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white" data-i18n="greenCtaTitle">Liên hệ đặt tour du lịch xanh trải nghiệm với chúng tôi</h3>
-                        <p class="text-xs sm:text-sm text-cream/85 leading-relaxed" data-i18n="greenCtaDesc">
-                            Bạn muốn thiết kế lịch trình du lịch xanh riêng cho nhóm bạn, gia đình hoặc đoàn sinh viên/khách quốc tế? Hãy gửi yêu cầu để đội ngũ Local Guide HueLocal tư vấn và đồng hành!
-                        </p>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
-                        <a href="#contact" onclick="prefillGreenTourBooking()" class="bg-[#F3C68F] text-[#0D3322] hover:opacity-95 px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition shadow-lg text-center flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span data-i18n="greenCtaBtn">Đặt tour du lịch xanh</span>
-                        </a>
-                    </div>
-                </div>
+                <div class="green-cta-banner text-cream rounded-3xl p-6 sm:p-8 border border-[#F3C68F]/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+    <div class="relative z-10 space-y-2 max-w-2xl">
+        <span class="text-[11px] font-extrabold uppercase tracking-widest bg-[#F3C68F] text-[#0D3322] px-3 py-1 rounded-full" data-i18n="greenCtaBadge">Đặt trải nghiệm cùng HueLocal</span>
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white" data-i18n="greenCtaTitle">Liên hệ đặt tour du lịch xanh trải nghiệm với chúng tôi</h3>
+        <p class="text-xs sm:text-sm text-cream/90 leading-relaxed" data-i18n="greenCtaDesc">
+            Bạn muốn thiết kế lịch trình du lịch xanh riêng cho nhóm bạn, gia đình hoặc đoàn sinh viên/khách quốc tế? Hãy gửi yêu cầu để đội ngũ Local Guide HueLocal tư vấn và đồng hành!
+        </p>
+    </div>
+    <div class="relative z-10 flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
+        <a href="#contact" onclick="prefillGreenTourBooking()" class="bg-[#F3C68F] text-[#0D3322] hover:opacity-95 px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition shadow-lg text-center flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span data-i18n="greenCtaBtn">Đặt tour du lịch xanh</span>
+        </a>
+    </div>
+</div>
             </div>
         </div>
     </section>
@@ -596,7 +621,7 @@
                     </div>
                     <div class="flex items-center gap-3 shrink-0">
                         <span id="map-coords-badge" class="font-mono text-[11px] text-[#0D3322]/80 bg-cream px-2 py-0.5 rounded">16.469800, 107.578400</span>
-                        <a id="map-direct-directions" href="https://www.google.com/maps/dir/?api=1&destination=16.469800,107.578400" target="_blank" class="font-bold text-[#0D3322] underline hover:opacity-80" data-i18n="mapDirectLink">
+                        <a id="map-direct-directions" href="https://www.google.com/maps/dir/?api=1&destination=16.469800,107.578400" target="_blank" rel="noopener noreferrer" class="font-bold text-[#0D3322] underline hover:opacity-80" data-i18n="mapDirectLink">
                             Chỉ đường tới đây →
                         </a>
                     </div>
@@ -610,7 +635,7 @@
                         <p id="route-desc" class="text-xs text-black/75 mb-4">Kết nối các biểu tượng hoàng cung và chùa cổ dọc đôi bờ sông Hương.</p>
                         <div id="route-stops" class="space-y-2.5"></div>
                     </div>
-                    <a id="route-gmaps-link" href="https://www.google.com/maps/dir/Dai+Noi+Hue/Chua+Thien+Mu+Hue" target="_blank" class="w-full bg-[#0D3322] text-cream py-3 rounded-xl text-xs font-bold text-center hover:bg-[#0D3322]/90 transition block">
+                    <a id="route-gmaps-link" href="https://www.google.com/maps/dir/Dai+Noi+Hue/Chua+Thien+Mu+Hue" target="_blank" rel="noopener noreferrer" class="w-full bg-[#0D3322] text-cream py-3 rounded-xl text-xs font-bold text-center hover:bg-[#0D3322]/90 transition block">
                         <i class="fa-solid fa-diamond-turn-right mr-1.5 text-[#F3C68F]"></i> <span data-i18n="mapGmapsRouteBtn">Mở chỉ đường trên Google Maps</span>
                     </a>
                 </div>
@@ -1148,10 +1173,30 @@
         </div>
     </div>
 
+    <!-- Toast / Notice Banner (replaces native alert/confirm) -->
+    <div id="huelocal-notice" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm bg-[#0D3322] text-cream border border-[#F3C68F]/50 rounded-2xl px-4 py-3 shadow-2xl text-xs font-semibold flex items-start gap-2.5">
+        <i class="fa-solid fa-circle-info text-[#F3C68F] mt-0.5 shrink-0"></i>
+        <div id="huelocal-notice-text" class="leading-relaxed"></div>
+    </div>
+
     <script>
         const HUELOCAL_GAS_URL = 'https://script.google.com/macros/s/AKfycbxFK9x2pwir1xUUfj9Rr73WA6bpA_foyRVQyu1fKtwdzb4PRkMg2OXWpM9QKNXC67rsPQ/exec';
-        const HUELOCAL_AI_MODEL = 'gemini-3.5-flash';
+        const HUELOCAL_AI_MODEL = 'gemini-3-flash-preview';
         const PASSPORT_QR_IMAGE_SRC = 'ins.PNG';
+
+        // Non-blocking toast notice helper to avoid native alert/confirm popups
+        let noticeTimer = null;
+        function showNotice(msg) {
+            const box = document.getElementById('huelocal-notice');
+            const textEl = document.getElementById('huelocal-notice-text');
+            if (!box || !textEl) return;
+            textEl.textContent = String(msg || '');
+            box.classList.remove('hidden');
+            clearTimeout(noticeTimer);
+            noticeTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 4200);
+        }
 
         const spotsData = [
             {
@@ -1433,6 +1478,7 @@
         let chatHistory = [];
         let isAiSending = false;
         let userCurrentCoords = null;
+        let pendingDeleteRecord = null;
 
         function getT() {
             if (typeof HUELOCAL_I18N !== 'undefined' && HUELOCAL_I18N[currentLang]) {
@@ -1594,9 +1640,26 @@
             }
         }
 
+        function copyToClipboardFallback(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).catch(() => {});
+            }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+            } catch (_) {}
+        }
+
         function copyReferralCode() {
-            navigator.clipboard?.writeText(db.passport.code);
-            alert(`${tr('refCopiedAlert', 'Đã sao chép mã giới thiệu:')} ${db.passport.code}`);
+            copyToClipboardFallback(db.passport.code);
+            showNotice(`${tr('refCopiedAlert', 'Đã sao chép mã giới thiệu:')} ${db.passport.code}`);
         }
 
         async function shareReferralLink() {
@@ -1614,8 +1677,8 @@
                 } catch (_) {}
             }
 
-            navigator.clipboard?.writeText(`${shareText} ${shareUrl}`);
-            alert(tr('refLinkCopiedAlert', 'Đã sao chép liên kết mời bạn bè! Hãy gửi cho bạn bè hoặc người thân của bạn.'));
+            copyToClipboardFallback(`${shareText} ${shareUrl}`);
+            showNotice(tr('refLinkCopiedAlert', 'Đã sao chép liên kết mời bạn bè! Hãy gửi cho bạn bè hoặc người thân của bạn.'));
         }
 
         function handleRedeemReferral(e) {
@@ -1623,18 +1686,18 @@
             ensureReferralFields();
 
             if (db.passport.referredBy) {
-                alert(tr('refAlreadyUsed', 'Hộ chiếu này đã sử dụng mã giới thiệu trước đó.'));
+                showNotice(tr('refAlreadyUsed', 'Hộ chiếu này đã sử dụng mã giới thiệu trước đó.'));
                 return;
             }
 
             const rawInput = document.getElementById('input-referral-code').value.trim().toUpperCase().replace(/^#/, '');
             if (!/^HL-\d{4}$/.test(rawInput)) {
-                alert(tr('refInvalidCode', 'Mã giới thiệu chưa đúng định dạng (ví dụ hợp lệ: HL-4821).'));
+                showNotice(tr('refInvalidCode', 'Mã giới thiệu chưa đúng định dạng (ví dụ hợp lệ: HL-4821).'));
                 return;
             }
 
             if (rawInput === db.passport.code.toUpperCase()) {
-                alert(tr('refSelfCode', 'Bạn không thể tự nhập mã giới thiệu của chính mình.'));
+                showNotice(tr('refSelfCode', 'Bạn không thể tự nhập mã giới thiệu của chính mình.'));
                 return;
             }
 
@@ -1668,7 +1731,7 @@
                 body: JSON.stringify(referralLog)
             }).catch(() => {});
 
-            alert(`${tr('refSuccess', 'Chúc mừng! Bạn đã nhận +15 HuePoints từ mã giới thiệu')} ${rawInput}.`);
+            showNotice(`${tr('refSuccess', 'Chúc mừng! Bạn đã nhận +15 HuePoints từ mã giới thiệu')} ${rawInput}.`);
         }
 
         /* ================= GREEN TOUR PROGRAM ================= */
@@ -1759,6 +1822,17 @@
             return id;
         }
 
+        function extractAppsScriptReply(data) {
+            if (!data || typeof data !== 'object') return '';
+            if (typeof data.reply === 'string' && data.reply.trim()) return data.reply.trim();
+            if (typeof data.text === 'string' && data.text.trim()) return data.text.trim();
+            if (typeof data.answer === 'string' && data.answer.trim()) return data.answer.trim();
+            if (typeof data.message === 'string' && data.message.trim() && !data.error) return data.message.trim();
+            const geminiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (typeof geminiText === 'string' && geminiText.trim()) return geminiText.trim();
+            return '';
+        }
+
         async function callAutoAppsScriptAi(history) {
             const t = getT();
             const langName = t && t.langLabel ? t.langLabel : currentLang.toUpperCase();
@@ -1766,29 +1840,62 @@
             const passportContext = `Active UI Language: ${langName} (${currentLang.toUpperCase()}). Reply naturally in the user's language (${langName}). Passport: ${db.passport.holderName}, ${db.passport.points} HuePoints, ${db.passport.completedSpots.length}/${spotsData.length} stamps. ${gpsInfo}`;
             const systemPrompt = `You are the AI Companion of HueLocal Pass (Explore Hue. Collect Experiences. Live Local.). Help travelers with green tourism, heritage sites, craft villages, cafes, Hue culture/expressions, and earning HuePoints via QR quests. Remind them briefly to verify live opening hours or ticket prices on-site.`;
 
-            const res = await fetch(HUELOCAL_GAS_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({
-                    model: HUELOCAL_AI_MODEL,
-                    systemPrompt: `${systemPrompt}\n${passportContext}`,
-                    messages: history
-                })
-            });
+            const cleanMessages = (Array.isArray(history) ? history : [])
+                .filter(m => m && typeof m.content === 'string' && m.content.trim())
+                .map(m => ({
+                    role: m.role === 'assistant' ? 'assistant' : 'user',
+                    content: m.content.trim()
+                }));
 
-            const rawText = await res.text();
-            let data;
-            try {
-                data = JSON.parse(rawText);
-            } catch (_) {
-                throw new Error('Phản hồi từ Apps Script không phải JSON hợp lệ.');
+            const lastUserMessage = [...cleanMessages].reverse().find(m => m.role === 'user')?.content || '';
+
+            const payload = {
+                action: 'chat',
+                mode: 'ai_companion',
+                model: HUELOCAL_AI_MODEL,
+                lang: currentLang,
+                langName,
+                prompt: lastUserMessage,
+                systemPrompt: `${systemPrompt}\n${passportContext}`,
+                messages: cleanMessages
+            };
+
+            let lastError = null;
+            for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                    const res = await fetch(HUELOCAL_GAS_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const rawText = await res.text();
+                    let data = null;
+                    try {
+                        data = JSON.parse(rawText);
+                    } catch (_) {
+                        if (rawText && rawText.trim() && !/<!doctype html>|<html/i.test(rawText)) {
+                            return rawText.trim();
+                        }
+                        throw new Error('Phản hồi từ Apps Script không phải JSON hợp lệ.');
+                    }
+
+                    if (!res.ok || data.error) {
+                        throw new Error(data?.error || `HTTP ${res.status}`);
+                    }
+
+                    const reply = extractAppsScriptReply(data);
+                    if (!reply) throw new Error('Empty AI reply');
+                    return reply;
+                } catch (err) {
+                    lastError = err;
+                    if (attempt === 0) {
+                        await new Promise(r => setTimeout(r, 900));
+                    }
+                }
             }
-            if (!res.ok || data.error) {
-                throw new Error(data.error || `HTTP ${res.status}`);
-            }
-            const reply = data.reply || data.text || data.answer;
-            if (!reply) throw new Error('Empty AI reply');
-            return reply;
+
+            throw lastError || new Error('Không thể kết nối AI.');
         }
 
         function sendQuickPrompt(key) {
@@ -2323,6 +2430,7 @@
                 a.click();
                 a.remove();
                 setTimeout(() => URL.revokeObjectURL(url), 3000);
+                showNotice(tr('passportSavedNotice', 'Đã xuất ảnh Hộ chiếu số HueLocal Pass.'));
             }, 'image/png');
         }
 
@@ -2499,6 +2607,7 @@
             saveDB();
             renderPassport();
             closeModal('passportSetupModal');
+            showNotice(tr('passportUpdatedNotice', 'Đã cập nhật thông tin Hộ chiếu số.'));
         }
 
         /* ================= INTERACTIVE MAP & GPS ================= */
@@ -2578,7 +2687,7 @@
 
         function locateUserGPS() {
             if (!navigator.geolocation) {
-                alert(tr('mapNoGeo', 'Trình duyệt của bạn không hỗ trợ định vị GPS.'));
+                showNotice(tr('mapNoGeo', 'Trình duyệt của bạn không hỗ trợ định vị GPS.'));
                 return;
             }
 
@@ -2598,7 +2707,7 @@
                 () => {
                     gpsBtn.disabled = false;
                     gpsBtn.innerHTML = oldHtml;
-                    alert(tr('mapGpsError', 'Không lấy được vị trí GPS (vui lòng cho phép quyền Vị trí trên trình duyệt và bật GPS).'));
+                    showNotice(tr('mapGpsError', 'Không lấy được vị trí GPS (vui lòng cho phép quyền Vị trí trên trình duyệt và bật GPS).'));
                 },
                 {
                     enableHighAccuracy: true,
@@ -2695,13 +2804,13 @@
             .then(() => {
                 db.bookings.push(item);
                 saveDB();
-                alert(tr('contactSuccessRemote', 'Đã gửi yêu cầu đặt trải nghiệm thành công! Dữ liệu đã đồng bộ về Google Sheets.'));
+                showNotice(tr('contactSuccessRemote', 'Đã gửi yêu cầu đặt trải nghiệm thành công! Dữ liệu đã đồng bộ về Google Sheets.'));
                 e.target.reset();
             })
             .catch(() => {
                 db.bookings.push(item);
                 saveDB();
-                alert(tr('contactSuccessLocal', 'Đã lưu yêu cầu đặt trải nghiệm vào hệ thống!'));
+                showNotice(tr('contactSuccessLocal', 'Đã lưu yêu cầu đặt trải nghiệm vào hệ thống!'));
                 e.target.reset();
             });
         }
@@ -2735,7 +2844,7 @@
                 })
             }).catch(() => {});
 
-            alert(tr('partnerSuccessAlert', 'Cảm ơn quý đối tác! Đội ngũ HueLocal Pass sẽ liên hệ xác minh và cấp mã QR đối tác.'));
+            showNotice(tr('partnerSuccessAlert', 'Cảm ơn quý đối tác! Đội ngũ HueLocal Pass sẽ liên hệ xác minh và cấp mã QR đối tác.'));
             e.target.reset();
             closeModal('partnerModal');
         }
@@ -2753,7 +2862,7 @@
                 renderAdminTables();
                 document.getElementById('adminDashboardModal').classList.remove('hidden');
             } else {
-                alert(tr('adminWrongCreds', 'Sai tài khoản hoặc mật khẩu! Vui lòng dùng: admin@huelocal.vn / 123456'));
+                showNotice(tr('adminWrongCreds', 'Sai tài khoản hoặc mật khẩu! Vui lòng dùng: admin@huelocal.vn / 123456'));
             }
         }
 
@@ -2762,12 +2871,20 @@
         }
 
         function deleteRecord(type, index) {
-            if (confirm(tr('adminConfirmDelete', 'Bạn có chắc chắn muốn xóa mục này không?'))) {
+            if (pendingDeleteRecord && pendingDeleteRecord.type === type && pendingDeleteRecord.index === index) {
                 if (type === 'booking') db.bookings.splice(index, 1);
                 if (type === 'partner') db.partners.splice(index, 1);
+                pendingDeleteRecord = null;
                 saveDB();
                 renderAdminTables();
+                showNotice(tr('adminDeletedNotice', 'Đã xóa bản ghi thành công.'));
+                return;
             }
+            pendingDeleteRecord = { type, index };
+            showNotice(tr('adminConfirmDelete', 'Bấm "Xóa" thêm một lần nữa để xác nhận xóa mục này.'));
+            setTimeout(() => {
+                pendingDeleteRecord = null;
+            }, 4000);
         }
 
         function renderAdminTables() {
