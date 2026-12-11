@@ -4363,8 +4363,10 @@ de: {
   if (!dict || !dict.vi) return;
 
   const base = dict.vi;
-  const targetLangs = ["ko", "zh", "fr", "de", "es", "th", "lo"];
   const labels = {
+    vi: { code: "VI", label: "Tiếng Việt" },
+    en: { code: "EN", label: "English" },
+    ja: { code: "JA", label: "日本語" },
     ko: { code: "KO", label: "한국어" },
     zh: { code: "ZH", label: "中文" },
     fr: { code: "FR", label: "Français" },
@@ -4376,24 +4378,46 @@ de: {
 
   function cloneMerge(src, override) {
     if (Array.isArray(src)) {
-      return src.map((item, idx) =>
-        Array.isArray(override) && override[idx] !== undefined ? cloneMerge(item, override[idx]) : cloneMerge(item, undefined)
-      );
+      const targetArr = Array.isArray(override) ? override : [];
+      const len = Math.max(src.length, targetArr.length);
+      const arrOut = [];
+      for (let i = 0; i < len; i++) {
+        if (targetArr[i] !== undefined) {
+          arrOut[i] = src[i] !== undefined ? cloneMerge(src[i], targetArr[i]) : targetArr[i];
+        } else if (src[i] !== undefined) {
+          arrOut[i] = cloneMerge(src[i], undefined);
+        }
+      }
+      return arrOut;
     }
+
     if (src && typeof src === "object") {
       const out = {};
-      Object.keys(src).forEach((k) => {
-        out[k] = override && override[k] !== undefined ? cloneMerge(src[k], override[k]) : cloneMerge(src[k], undefined);
+      const allKeys = new Set([
+        ...Object.keys(src),
+        ...(override && typeof override === "object" ? Object.keys(override) : [])
+      ]);
+      allKeys.forEach((k) => {
+        const hasOverride = override && Object.prototype.hasOwnProperty.call(override, k) && override[k] !== undefined;
+        const hasSrc = Object.prototype.hasOwnProperty.call(src, k) && src[k] !== undefined;
+        if (hasOverride && hasSrc) {
+          out[k] = cloneMerge(src[k], override[k]);
+        } else if (hasOverride) {
+          out[k] = override[k];
+        } else if (hasSrc) {
+          out[k] = cloneMerge(src[k], undefined);
+        }
       });
       return out;
     }
+
     return override !== undefined ? override : src;
   }
 
-  targetLangs.forEach((lang) => {
+  Object.keys(labels).forEach((lang) => {
     const existing = dict[lang] || {};
     const merged = cloneMerge(base, existing);
-    merged.langCode = labels[lang].code;
+    merged.langCode = existing.langCode || labels[lang].code;
     merged.langLabel = existing.langLabel || labels[lang].label;
     dict[lang] = merged;
   });
