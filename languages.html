@@ -3,201 +3,414 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HueLocal Pass — Select Language / Chọn Ngôn Ngữ</title>
+    <title>HueLocal Pass — 10 Ngôn Ngữ Bản Dịch Thủ Công</title>
     <link rel="icon" type="image/jpeg" href="avthuelocal.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F5F0E6; }
-        .font-serif { font-family: 'Merriweather', serif; }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepBlue: '#0D3322',
+                        cream: '#F5F0E6',
+                        gold: '#F3C68F'
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['Merriweather', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body class="min-h-screen text-black flex flex-col justify-between relative">
+<body class="bg-cream text-black font-sans antialiased min-h-screen relative">
+    <div class="fixed inset-0 pointer-events-none z-0 bg-cover bg-center" style="background-image: url('hinhnen.png');"></div>
 
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div class="absolute inset-0 bg-cover bg-center opacity-100" style="background-image: url('hinhnen.png');"></div>
-    </div>
-
-    <!-- Header -->
-    <header class="relative z-10 bg-[#0D3322] text-[#F5F0E6] py-4 px-6 shadow-md border-b border-[#F3C68F]/30">
-        <div class="container mx-auto max-w-5xl flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2.5 text-xl font-black tracking-wider">
-                <img src="avthuelocal.jpg" alt="HueLocal Pass" class="w-9 h-9 rounded-xl object-cover border border-[#F3C68F]">
-                <span>HUE<span class="text-[#F3C68F]">LOCAL</span> PASS</span>
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-[#0D3322]/15 px-4 sm:px-6 py-3">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-2.5 text-[#0D3322] font-black text-xl tracking-wider">
+                <img src="avthuelocal.jpg" alt="HueLocal Logo" class="w-9 h-9 rounded-xl object-cover border border-[#0D3322]/20">
+                <span>HUE<span class="text-[#0D3322]">LOCAL</span> <span class="text-[11px] bg-[#0D3322] text-gold px-2 py-0.5 rounded-md">10 LANG</span></span>
             </a>
-            <a href="index.html" class="bg-[#F3C68F] text-[#0D3322] px-4 py-2 rounded-xl text-xs font-extrabold hover:opacity-90 transition inline-flex items-center gap-1.5">
-                <i class="fa-solid fa-arrow-left"></i> <span>Quay lại trang chủ (VI)</span>
-            </a>
+            <div class="flex items-center gap-2">
+                <a id="back-index-link" href="index.html" class="bg-[#0D3322] text-cream px-4 py-2 rounded-xl text-xs font-bold hover:opacity-95 transition">
+                    <i class="fa-solid fa-arrow-left mr-1.5 text-gold"></i>Về trang chính
+                </a>
+            </div>
         </div>
     </header>
 
-    <!-- Main Language Selector -->
-    <main class="relative z-10 container mx-auto max-w-4xl px-4 py-12">
-        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-[#0D3322]/20 space-y-8">
-            <div class="text-center space-y-2 max-w-2xl mx-auto">
-                <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-[#F3C68F] px-3.5 py-1 rounded-full">
-                    <i class="fa-solid fa-globe mr-1"></i> International Language Portal
-                </span>
-                <h1 class="font-serif text-2xl sm:text-4xl font-bold text-[#0D3322] pt-2">
-                    Chọn ngôn ngữ trải nghiệm HueLocal Pass
-                </h1>
-                <p class="text-xs sm:text-sm text-black/75">
-                    Select your preferred language among the 10 most widely spoken languages to explore HueLocal Pass.
-                </p>
-            </div>
-
-            <!-- Grid 10 ngôn ngữ thông dụng nhất -->
-            <div id="lang-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4"></div>
-
-            <!-- Thanh Google Translate Widget dự phòng để dịch toàn bộ index.html sang đúng ngôn ngữ đã chọn -->
-            <div class="bg-[#0D3322] text-[#F5F0E6] rounded-2xl p-5 border border-[#F3C68F]/40 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="space-y-1 text-center sm:text-left">
-                    <div class="text-xs font-extrabold text-[#F3C68F] uppercase tracking-wider">
-                        <i class="fa-solid fa-language mr-1"></i> Tự động đồng bộ ngôn ngữ sang Trang chủ
-                    </div>
-                    <p class="text-xs text-[#F5F0E6]/85">
-                        Khi bấm vào một ngôn ngữ bất kỳ ở trên, hệ thống sẽ thiết lập ngôn ngữ đó và chuyển bạn về <strong>index.html</strong>.
+    <main class="relative z-10 max-w-6xl mx-auto px-4 py-10 space-y-8">
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-xl border border-[#0D3322]/20 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#0D3322]/10 pb-5">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest bg-[#0D3322] text-gold px-3 py-1 rounded-full">
+                        Manual Translation • 10 Languages
+                    </span>
+                    <h1 class="font-serif text-2xl sm:text-4xl font-bold text-[#0D3322] mt-2">
+                        Trung tâm 10 Ngôn ngữ Biên soạn Thủ công
+                    </h1>
+                    <p class="text-xs sm:text-sm text-black/80 mt-1">
+                        Toàn bộ nội dung được biên dịch thủ công giữ nguyên ý nghĩa văn hóa Huế, không phụ thuộc bản dịch tự động.
                     </p>
                 </div>
-                <div id="google_translate_element" class="shrink-0"></div>
+                <div class="text-xs font-bold text-[#0D3322] bg-cream px-3.5 py-2 rounded-xl border border-[#0D3322]/15">
+                    Đang chọn: <span id="active-lang-badge" class="text-emerald-800">Tiếng Việt (VI)</span>
+                </div>
+            </div>
+
+            <!-- Grid 10 ngôn ngữ -->
+            <div id="lang-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+        </div>
+
+        <!-- Bản xem trước nội dung đã dịch thủ công -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-xl border border-[#0D3322]/20 space-y-5">
+                <div class="flex items-center justify-between gap-2 border-b border-[#0D3322]/10 pb-3">
+                    <h2 id="preview-heading" class="font-serif text-xl sm:text-2xl font-bold text-[#0D3322]"></h2>
+                    <span id="preview-code" class="text-xs font-mono font-bold bg-[#0D3322] text-gold px-2.5 py-1 rounded-lg">VI</span>
+                </div>
+
+                <div class="space-y-4 text-xs sm:text-sm text-black/85 leading-relaxed">
+                    <div class="bg-cream/90 p-4 rounded-2xl border border-[#0D3322]/15 space-y-1">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#0D3322]">Slogan & Giới thiệu</div>
+                        <p id="preview-slogan" class="font-serif italic text-[#0D3322] font-bold"></p>
+                        <p id="preview-hero"></p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-cream/80 p-4 rounded-2xl border border-[#0D3322]/15 space-y-1.5">
+                            <div class="font-bold text-[#0D3322] flex items-center gap-1.5">
+                                <i class="fa-solid fa-leaf text-emerald-700"></i>
+                                <span id="preview-green-title"></span>
+                            </div>
+                            <p id="preview-green-desc" class="text-xs"></p>
+                        </div>
+
+                        <div class="bg-cream/80 p-4 rounded-2xl border border-[#0D3322]/15 space-y-1.5">
+                            <div class="font-bold text-[#0D3322] flex items-center gap-1.5">
+                                <i class="fa-solid fa-passport"></i>
+                                <span id="preview-pass-title"></span>
+                            </div>
+                            <p id="preview-pass-desc" class="text-xs"></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#0D3322] text-cream p-5 rounded-2xl space-y-2">
+                        <div class="text-[11px] font-extrabold uppercase tracking-widest text-gold">
+                            <i class="fa-solid fa-user-group mr-1"></i>
+                            <span id="preview-ref-title"></span>
+                        </div>
+                        <p id="preview-ref-desc" class="text-xs text-cream/90"></p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <button type="button" onclick="applyAndGo('index.html')" class="bg-[#0D3322] text-cream px-5 py-3 rounded-xl text-xs font-extrabold hover:opacity-95 transition shadow">
+                        <i class="fa-solid fa-check mr-1.5 text-gold"></i><span id="btn-apply-index">Áp dụng & Mở trang chính</span>
+                    </button>
+                    <button type="button" onclick="applyAndGo('qr-scan.html')" class="bg-cream text-[#0D3322] border border-[#0D3322]/30 px-5 py-3 rounded-xl text-xs font-extrabold hover:bg-[#0D3322]/10 transition">
+                        <i class="fa-solid fa-qrcode mr-1.5"></i><span id="btn-apply-qr">Mở trang Quét QR</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cẩm nang câu giao tiếp bản địa theo ngôn ngữ -->
+            <div class="bg-[#0D3322] text-cream rounded-3xl p-6 shadow-xl border border-gold/30 space-y-4">
+                <span class="text-[10px] font-extrabold uppercase tracking-widest bg-gold text-[#0D3322] px-2.5 py-0.5 rounded-full">
+                    Local Phrasebook
+                </span>
+                <h3 id="phrasebook-title" class="font-serif text-xl font-bold text-white"></h3>
+                <div id="phrasebook-list" class="space-y-3 text-xs"></div>
             </div>
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="relative z-10 bg-[#0D3322] text-[#F5F0E6]/80 text-center text-xs py-5 px-4 border-t border-white/10">
-        &copy; 2026 HueLocal Pass — Explore Hue. Collect Experiences. Live Local.
-    </footer>
-
     <script>
-        const TOP_10_LANGUAGES = [
-            {
-                code: 'vi',
-                flag: '🇻🇳',
-                nativeName: 'Tiếng Việt',
-                englishName: 'Vietnamese (Mặc định)',
-                badge: 'Bản gốc',
-                greeting: 'Khám phá Huế. Tích lũy trải nghiệm. Sống như người bản địa.'
+        const MANUAL_TRANSLATIONS = {
+            vi: {
+                code: 'VI', flag: '🇻🇳', nativeName: 'Tiếng Việt', subName: 'Vietnamese',
+                heading: 'Bản dịch chuẩn Tiếng Việt — HueLocal Pass',
+                slogan: '“Come as a traveler. Leave as a friend.” — Đến như một lữ khách, rời đi như người bạn tri kỷ.',
+                hero: 'Hộ chiếu số kết nối di tích, làng nghề, du lịch xanh và nhịp sống bản địa tại Cố đô Huế.',
+                greenTitle: 'Du lịch xanh Huế',
+                greenDesc: 'Khám phá bằng xe đạp, thuyền đầm phá Tam Giang, giảm nhựa dùng một lần và bảo tồn làng nghề thủ công.',
+                passTitle: 'Hộ chiếu số & QR Quest',
+                passDesc: 'Quét mã QR tại điểm đến, trả lời câu hỏi văn hóa, tích HuePoints, mở huy hiệu và đổi ưu đãi đối tác.',
+                refTitle: 'Giới thiệu bạn bè & người thân (+25 HuePoints)',
+                refDesc: 'Chia sẻ mã Hộ chiếu của bạn: bạn nhận +25 HuePoints mỗi lượt mời hợp lệ, bạn bè nhận ngay +15 HuePoints.',
+                applyIndex: 'Áp dụng & Mở trang chính',
+                applyQr: 'Mở trang Quét QR',
+                phrasebookTitle: 'Cụm từ hữu ích khi đi Huế',
+                phrases: [
+                    { cue: 'Xin chào thân thiện', line: 'Chào bạn, mình đến từ Huế!' },
+                    { cue: 'Hỏi đường / địa điểm', line: 'Cho mình hỏi đường đi ... như thế nào ạ?' },
+                    { cue: 'Cảm ơn chân thành', line: 'Cảm ơn bạn rất nhiều nhé!' }
+                ]
             },
-            {
-                code: 'en',
-                flag: '🇬🇧',
-                nativeName: 'English',
-                englishName: 'Tiếng Anh',
-                badge: 'Bắt buộc',
-                greeting: 'Explore Hue. Collect Experiences. Live Local.'
+            en: {
+                code: 'EN', flag: '🇬🇧', nativeName: 'English', subName: 'Tiếng Anh',
+                heading: 'Manual English Edition — HueLocal Pass',
+                slogan: '“Come as a traveler. Leave as a friend.”',
+                hero: 'A digital experience passport connecting heritage sites, craft villages, green travel, and local life in Hue.',
+                greenTitle: 'Green Tourism in Hue',
+                greenDesc: 'Explore by bicycle and lagoon boat, cut single-use plastics, and support traditional artisans.',
+                passTitle: 'Digital Passport & QR Quest',
+                passDesc: 'Scan on-site QR codes, answer local cultural questions, earn HuePoints, unlock badges, and redeem partner perks.',
+                refTitle: 'Invite Friends & Family (+25 HuePoints)',
+                refDesc: 'Share your Passport code: you earn +25 HuePoints per valid referral, and your friend gets +15 HuePoints.',
+                applyIndex: 'Apply & Open Main Page',
+                applyQr: 'Open QR Scanner',
+                phrasebookTitle: 'Helpful Phrases in Hue',
+                phrases: [
+                    { cue: 'Friendly greeting', line: 'Hello! Welcome to Hue.' },
+                    { cue: 'Asking directions', line: 'Excuse me, how do I get to...?' },
+                    { cue: 'Warm thanks', line: 'Thank you so much for your help!' }
+                ]
             },
-            {
-                code: 'fr',
-                flag: '🇫🇷',
-                nativeName: 'Français',
-                englishName: 'Tiếng Pháp',
-                badge: 'Bắt buộc',
-                greeting: 'Explorez Hué. Collectionnez des expériences. Vivez local.'
+            ja: {
+                code: 'JA', flag: '🇯🇵', nativeName: '日本語', subName: 'Tiếng Nhật',
+                heading: '手作業翻訳版（日本語）— HueLocal Pass',
+                slogan: '「旅人として訪れ、友人として去る。」',
+                hero: '古都フエの史跡・伝統工芸・エコ旅・地元の暮らしをつなぐデジタル体験パスポートです。',
+                greenTitle: 'フエのグリーンツーリズム',
+                greenDesc: '自転車やラグーン舟での移動、プラスチック削減、伝統工芸の継承を大切にします。',
+                passTitle: 'デジタルパスポート＆QRクエスト',
+                passDesc: '現地QRを読み取り文化クイズに挑戦してHuePointsを獲得、バッジ解放や特典利用ができます。',
+                refTitle: '家族・友人を招待（+25 HuePoints）',
+                refDesc: 'パスポートコードを共有すると、招待成立ごとに+25 HuePoints、お友達にも+15 HuePointsが付与されます。',
+                applyIndex: '適用してトップページへ',
+                applyQr: 'QRスキャナーを開く',
+                phrasebookTitle: 'フエで役立つひと言',
+                phrases: [
+                    { cue: 'あいさつ', line: 'こんにちは！フエへようこそ。' },
+                    { cue: '道案内を聞くとき', line: 'すみません、〜へはどう行きますか？' },
+                    { cue: 'お礼を伝えるとき', line: '本当にありがとうございます！' }
+                ]
             },
-            {
-                code: 'zh-CN',
-                flag: '🇨🇳',
-                nativeName: '中文 (简体)',
-                englishName: 'Tiếng Trung',
-                badge: 'Bắt buộc',
-                greeting: '探索顺化，收集体验，融入当地生活。'
+            ko: {
+                code: 'KO', flag: '🇰🇷', nativeName: '한국어', subName: 'Tiếng Hàn',
+                heading: '수동 번역판(한국어) — HueLocal Pass',
+                slogan: '“여행자로 와서 친구가 되어 떠나세요.”',
+                hero: '고도 후에의 유적, 전통 공예 마을, 친환경 여행, 현지 일상을 잇는 디지털 체험 패스포트입니다.',
+                greenTitle: '후에 그린 투어리즘',
+                greenDesc: '자전거와 석호 보트 이동, 일회용 플라스틱 줄이기, 장인 마을 보전을 함께 실천합니다.',
+                passTitle: '디지털 패스포트 & QR 퀘스트',
+                passDesc: '현장 QR을 스캔하고 문화 퀴즈를 풀어 HuePoints를 적립하고 배지와 제휴 혜택을 받아보세요.',
+                refTitle: '친구·가족 초대 (+25 HuePoints)',
+                refDesc: '패스포트 코드를 공유하면 초대 성공 시 +25 HuePoints, 친구에게는 +15 HuePoints가 지급됩니다.',
+                applyIndex: '적용 후 메인 페이지로',
+                applyQr: 'QR 스캐너 열기',
+                phrasebookTitle: '후에 여행 유용한 표현',
+                phrases: [
+                    { cue: '친근한 인사', line: '안녕하세요! 후에에 오신 것을 환영합니다.' },
+                    { cue: '길 묻기', line: '실례지만 ~에 어떻게 가나요?' },
+                    { cue: '감사 인사', line: '정말 고맙습니다!' }
+                ]
             },
-            {
-                code: 'de',
-                flag: '🇩🇪',
-                nativeName: 'Deutsch',
-                englishName: 'Tiếng Đức',
-                badge: 'Bắt buộc',
-                greeting: 'Entdecke Huế. Sammle Erlebnisse. Lebe lokal.'
+            zh: {
+                code: 'ZH', flag: '🇨🇳', nativeName: '简体中文', subName: 'Tiếng Trung',
+                heading: '人工精译版（简体中文）— HueLocal Pass',
+                slogan: '“以旅人而来，作挚友而归。”',
+                hero: '连接顺化古迹、手工艺村、绿色生态游与地道生活的数字体验护照。',
+                greenTitle: '顺化绿色旅游',
+                greenDesc: '倡导骑行与潟湖小船出行、减少一次性塑料，支持传统手工艺传承。',
+                passTitle: '数字护照与 QR 任务',
+                passDesc: '在景点扫码答题获取 HuePoints，解锁文化徽章并兑换本地合作商户礼遇。',
+                refTitle: '邀请亲友得积分（+25 HuePoints）',
+                refDesc: '分享您的护照邀请码：每成功邀请一位好友您得 +25 HuePoints，好友立得 +15 HuePoints。',
+                applyIndex: '应用并前往主页',
+                applyQr: '打开扫码页',
+                phrasebookTitle: '顺化实用交流短语',
+                phrases: [
+                    { cue: '友好问候', line: '你好！欢迎来到顺化。' },
+                    { cue: '问路', line: '请问去……怎么走？' },
+                    { cue: '表示感谢', line: '非常感谢你的帮助！' }
+                ]
             },
-            {
-                code: 'ja',
-                flag: '🇯🇵',
-                nativeName: '日本語',
-                englishName: 'Tiếng Nhật',
-                badge: 'Phổ biến',
-                greeting: 'フエを旅し、体験を集め、地元の暮らしを味わおう。'
+            fr: {
+                code: 'FR', flag: '🇫🇷', nativeName: 'Français', subName: 'Tiếng Pháp',
+                heading: 'Édition traduite manuellement (Français) — HueLocal Pass',
+                slogan: '« Venez en voyageur, repartez en ami. »',
+                hero: 'Un passeport d’expérience numérique reliant monuments, villages d’artisans, écotourisme et vie locale à Hué.',
+                greenTitle: 'Tourisme durable à Hué',
+                greenDesc: 'Découverte à vélo ou en barque sur la lagune, réduction du plastique à usage unique et soutien aux artisans.',
+                passTitle: 'Passeport numérique & QR Quest',
+                passDesc: 'Scannez les QR codes sur place, répondez aux quiz culturels, cumulez des HuePoints et profitez d’avantages.',
+                refTitle: 'Parrainer des proches (+25 HuePoints)',
+                refDesc: 'Partagez votre code : vous gagnez +25 HuePoints par parrainage valide et votre invité reçoit +15 HuePoints.',
+                applyIndex: 'Appliquer et ouvrir l’accueil',
+                applyQr: 'Ouvrir le scan QR',
+                phrasebookTitle: 'Expressions utiles à Hué',
+                phrases: [
+                    { cue: 'Accueil chaleureux', line: 'Bonjour ! Bienvenue à Hué.' },
+                    { cue: 'Demander son chemin', line: 'Excusez-moi, pour aller à..., s’il vous plaît ?' },
+                    { cue: 'Remercier', line: 'Merci beaucoup pour votre aide !' }
+                ]
             },
-            {
-                code: 'ko',
-                flag: '🇰🇷',
-                nativeName: '한국어',
-                englishName: 'Tiếng Hàn',
-                badge: 'Phổ biến',
-                greeting: '후에를 탐험하고, 경험을 모으며, 현지인처럼 살아보세요.'
+            de: {
+                code: 'DE', flag: '🇩🇪', nativeName: 'Deutsch', subName: 'Tiếng Đức',
+                heading: 'Manuell übersetzte Fassung (Deutsch) — HueLocal Pass',
+                slogan: '„Komm als Reisender, geh als Freund.“',
+                hero: 'Ein digitaler Erlebnispfad für historische Stätten, Handwerksdörfer, grünes Reisen und Alltag in Huế.',
+                greenTitle: 'Grüner Tourismus in Huế',
+                greenDesc: 'Unterwegs mit Fahrrad und Lagunenboot, weniger Einwegplastik und Unterstützung lokaler Handwerkskunst.',
+                passTitle: 'Digitaler Pass & QR-Quest',
+                passDesc: 'QR-Codes vor Ort scannen, Kulturfragen lösen, HuePoints sammeln, Abzeichen freischalten und Vorteile nutzen.',
+                refTitle: 'Freunde & Familie einladen (+25 HuePoints)',
+                refDesc: 'Pass-Code teilen: Sie erhalten +25 HuePoints pro gültiger Einladung, Freunde starten mit +15 HuePoints.',
+                applyIndex: 'Übernehmen & Startseite öffnen',
+                applyQr: 'QR-Scanner öffnen',
+                phrasebookTitle: 'Hilfreiche Sätze für Huế',
+                phrases: [
+                    { cue: 'Freundliche Begrüßung', line: 'Hallo! Willkommen in Huế.' },
+                    { cue: 'Nach dem Weg fragen', line: 'Entschuldigung, wie komme ich zu ...?' },
+                    { cue: 'Herzlicher Dank', line: 'Vielen Dank für Ihre Hilfe!' }
+                ]
             },
-            {
-                code: 'es',
-                flag: '🇪🇸',
-                nativeName: 'Español',
-                englishName: 'Tiếng Tây Ban Nha',
-                badge: 'Phổ biến',
-                greeting: 'Explora Huế. Colecciona experiencias. Vive como un local.'
+            es: {
+                code: 'ES', flag: '🇪🇸', nativeName: 'Español', subName: 'Tiếng Tây Ban Nha',
+                heading: 'Edición traducida a mano (Español) — HueLocal Pass',
+                slogan: '“Llega como viajero, vete como amigo.”',
+                hero: 'Un pasaporte digital de experiencias que une patrimonio, aldeas artesanales, turismo verde y vida local en Huế.',
+                greenTitle: 'Turismo verde en Huế',
+                greenDesc: 'Recorridos en bicicleta y bote por la laguna, menos plástico de un solo uso y apoyo a artesanos locales.',
+                passTitle: 'Pasaporte digital y QR Quest',
+                passDesc: 'Escanea códigos QR en cada parada, responde preguntas culturales, suma HuePoints y canjea beneficios.',
+                refTitle: 'Invita a amigos y familia (+25 HuePoints)',
+                refDesc: 'Comparte tu código: ganas +25 HuePoints por cada invitación válida y tu amigo recibe +15 HuePoints.',
+                applyIndex: 'Aplicar e ir al inicio',
+                applyQr: 'Abrir escáner QR',
+                phrasebookTitle: 'Frases útiles en Huế',
+                phrases: [
+                    { cue: 'Saludo cercano', line: '¡Hola! Bienvenido a Huế.' },
+                    { cue: 'Pedir indicaciones', line: 'Disculpa, ¿cómo puedo llegar a...?' },
+                    { cue: 'Agradecer', line: '¡Muchas gracias por tu ayuda!' }
+                ]
             },
-            {
-                code: 'pt',
-                flag: '🇵🇹',
-                nativeName: 'Português',
-                englishName: 'Tiếng Bồ Đào Nha',
-                badge: 'Phổ biến',
-                greeting: 'Explore Huế. Colecione experiências. Viva como um local.'
+            th: {
+                code: 'TH', flag: '🇹🇭', nativeName: 'ภาษาไทย', subName: 'Tiếng Thái',
+                heading: 'ฉบับแปลด้วยมือ (ภาษาไทย) — HueLocal Pass',
+                slogan: '“มาเยือนในฐานะนักเดินทาง จากไปในฐานะมิตรแท้”',
+                hero: 'พาสปอร์ตประสบการณ์ดิจิทัลที่เชื่อมโยงโบราณสถาน หมู่บ้านหัตถกรรม การท่องเที่ยวเชิงอนุรักษ์ และวิถีชุมชนในเมืองเว้',
+                greenTitle: 'การท่องเที่ยวสีเขียวในเมืองเว้',
+                greenDesc: 'ปั่นจักรยาน ล่องเรือทะเลสาบ ลดการใช้พลาสติกแบบใช้ครั้งเดียว และสนับสนุนช่างฝีมือท้องถิ่น',
+                passTitle: 'พาสปอร์ตดิจิทัลและภารกิจ QR',
+                passDesc: 'สแกน QR ณ จุดเช็กอิน ตอบคำถามวัฒนธรรม สะสม HuePoints ปลดล็อกเข็มกลัด และรับสิทธิพิเศษพาร์ทเนอร์',
+                refTitle: 'ชวนเพื่อนและครอบครัว (+25 HuePoints)',
+                refDesc: 'แชร์รหัสพาสปอร์ตของคุณ: คุณรับ +25 HuePoints ต่อการเชิญที่สำเร็จ และเพื่อนรับทันที +15 HuePoints',
+                applyIndex: 'ใช้งานและไปหน้าหลัก',
+                applyQr: 'เปิดหน้าสแกน QR',
+                phrasebookTitle: 'ประโยคสั้น ๆ ที่ใช้บ่อยในเว้',
+                phrases: [
+                    { cue: 'ทักทายเป็นกันเอง', line: 'สวัสดีครับ/ค่ะ ยินดีต้อนรับสู่เมืองเว้' },
+                    { cue: 'สอบถามเส้นทาง', line: 'ขอโทษครับ/ค่ะ ไป...ทางไหนครับ/คะ?' },
+                    { cue: 'กล่าวขอบคุณ', line: 'ขอบคุณมาก ๆ เลยครับ/ค่ะ!' }
+                ]
             },
-            {
-                code: 'ru',
-                flag: '🇷🇺',
-                nativeName: 'Русский',
-                englishName: 'Tiếng Nga',
-                badge: 'Phổ biến',
-                greeting: 'Исследуйте Хюэ. Собирайте впечатления. Живите как местные.'
+            id: {
+                code: 'ID', flag: '🇮🇩', nativeName: 'Bahasa Indonesia', subName: 'Tiếng Indonesia',
+                heading: 'Edisi Terjemahan Manual (Bahasa Indonesia) — HueLocal Pass',
+                slogan: '“Datang sebagai pelancong, pulang sebagai sahabat.”',
+                hero: 'Paspor pengalaman digital yang menghubungkan situs warisan, desa kriya, wisata hijau, dan kehidupan lokal di Huế.',
+                greenTitle: 'Wisata Hijau di Huế',
+                greenDesc: 'Jelajah dengan sepeda dan perahu laguna, kurangi plastik sekali pakai, serta dukung perajin lokal.',
+                passTitle: 'Paspor Digital & Misi QR',
+                passDesc: 'Pindai QR di lokasi, jawab kuis budaya lokal, kumpulkan HuePoints, buka lencana, dan tukar promo mitra.',
+                refTitle: 'Undang Teman & Keluarga (+25 HuePoints)',
+                refDesc: 'Bagikan kode Paspor Anda: Anda dapat +25 HuePoints per undangan valid, teman dapat +15 HuePoints.',
+                applyIndex: 'Terapkan & Buka Beranda',
+                applyQr: 'Buka Pemindai QR',
+                phrasebookTitle: 'Frasa Berguna di Huế',
+                phrases: [
+                    { cue: 'Sapaan ramah', line: 'Halo! Selamat datang di Huế.' },
+                    { cue: 'Menanya arah', line: 'Permisi, bagaimana cara menuju ke...?' },
+                    { cue: 'Ucapan terima kasih', line: 'Terima kasih banyak atas bantuannya!' }
+                ]
             }
-        ];
+        };
 
-        function selectLanguageAndReturn(langCode) {
-            localStorage.setItem('huelocal_selected_lang', langCode);
+        const LANG_ORDER = ['vi', 'en', 'ja', 'ko', 'zh', 'fr', 'de', 'es', 'th', 'id'];
+        let currentLang = localStorage.getItem('huelocal_manual_lang') || 'vi';
 
-            if (langCode === 'vi') {
-                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-                window.location.href = 'index.html';
-                return;
-            }
-
-            // Đặt cookie chuyển ngữ chuẩn để index.html hiển thị đúng ngôn ngữ đã chọn mà không đổi đường dẫn file
-            document.cookie = `googtrans=/vi/${langCode}; path=/`;
-            window.location.href = `index.html?lang=${encodeURIComponent(langCode)}`;
-        }
-
-        function renderLanguageCards() {
+        function renderLangButtons() {
             const grid = document.getElementById('lang-grid');
-            const currentSaved = localStorage.getItem('huelocal_selected_lang') || 'vi';
-
-            grid.innerHTML = TOP_10_LANGUAGES.map(lang => {
-                const isSelected = currentSaved === lang.code;
+            grid.innerHTML = LANG_ORDER.map((key) => {
+                const item = MANUAL_TRANSLATIONS[key];
+                const active = key === currentLang;
                 return `
-                    <button type="button" onclick="selectLanguageAndReturn('${lang.code}')"
-                        class="text-left p-5 rounded-2xl border-2 ${isSelected ? 'border-[#0D3322] bg-[#F5F0E6]' : 'border-[#0D3322]/15 bg-white hover:border-[#0D3322] hover:bg-[#F5F0E6]/60'} transition shadow-sm flex items-start justify-between gap-4 group">
-                        <div class="flex items-start gap-3.5">
-                            <span class="text-3xl leading-none mt-0.5">${lang.flag}</span>
-                            <div class="space-y-1">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="font-extrabold text-base text-[#0D3322] group-hover:underline">${lang.nativeName}</span>
-                                    <span class="text-[11px] font-semibold text-black/60">(${lang.englishName})</span>
-                                </div>
-                                <p class="text-xs text-black/75 leading-relaxed">${lang.greeting}</p>
-                            </div>
+                    <button type="button" onclick="selectManualLang('${key}')"
+                        class="p-3.5 rounded-2xl border text-left transition flex flex-col justify-between gap-1 ${
+                            active
+                                ? 'bg-[#0D3322] text-cream border-[#0D3322] shadow-md'
+                                : 'bg-cream/80 text-black border-[#0D3322]/15 hover:border-[#0D3322]'
+                        }">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-lg">${item.flag}</span>
+                            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
+                                active ? 'bg-gold text-[#0D3322]' : 'bg-white text-[#0D3322]'
+                            }">${item.code}</span>
                         </div>
-                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shrink-0 ${lang.code === 'vi' ? 'bg-[#0D3322] text-[#F3C68F]' : 'bg-[#0D3322]/10 text-[#0D3322]'}">
-                            ${lang.badge}
-                        </span>
+                        <div class="font-bold text-xs sm:text-sm pt-1">${item.nativeName}</div>
+                        <div class="text-[11px] ${active ? 'text-cream/75' : 'text-black/60'}">${item.subName}</div>
                     </button>
                 `;
             }).join('');
         }
 
-        window.addEventListener('DOMContentLoaded', renderLanguageCards);
+        function renderPreview() {
+            const t = MANUAL_TRANSLATIONS[currentLang] || MANUAL_TRANSLATIONS.vi;
+            document.documentElement.lang = currentLang;
+            localStorage.setItem('huelocal_manual_lang', currentLang);
+
+            document.getElementById('active-lang-badge').innerText = `${t.nativeName} (${t.code})`;
+            document.getElementById('preview-heading').innerText = t.heading;
+            document.getElementById('preview-code').innerText = t.code;
+            document.getElementById('preview-slogan').innerText = t.slogan;
+            document.getElementById('preview-hero').innerText = t.hero;
+            document.getElementById('preview-green-title').innerText = t.greenTitle;
+            document.getElementById('preview-green-desc').innerText = t.greenDesc;
+            document.getElementById('preview-pass-title').innerText = t.passTitle;
+            document.getElementById('preview-pass-desc').innerText = t.passDesc;
+            document.getElementById('preview-ref-title').innerText = t.refTitle;
+            document.getElementById('preview-ref-desc').innerText = t.refDesc;
+            document.getElementById('btn-apply-index').innerText = t.applyIndex;
+            document.getElementById('btn-apply-qr').innerText = t.applyQr;
+            document.getElementById('phrasebook-title').innerText = t.phrasebookTitle;
+            document.getElementById('back-index-link').href = `index.html?lang=${encodeURIComponent(currentLang)}`;
+
+            document.getElementById('phrasebook-list').innerHTML = t.phrases.map((p) => `
+                <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 space-y-1">
+                    <div class="text-[10px] uppercase tracking-wider text-gold font-bold">${p.cue}</div>
+                    <div class="font-semibold text-white text-xs sm:text-sm">${p.line}</div>
+                </div>
+            `).join('');
+        }
+
+        function selectManualLang(key) {
+            if (!MANUAL_TRANSLATIONS[key]) return;
+            currentLang = key;
+            renderLangButtons();
+            renderPreview();
+        }
+
+        function applyAndGo(targetPage) {
+            window.location.href = `${targetPage}?lang=${encodeURIComponent(currentLang)}`;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlLang = new URLSearchParams(window.location.search).get('lang');
+            if (urlLang && MANUAL_TRANSLATIONS[urlLang.toLowerCase()]) {
+                currentLang = urlLang.toLowerCase();
+            }
+            renderLangButtons();
+            renderPreview();
+        });
     </script>
 </body>
 </html>
