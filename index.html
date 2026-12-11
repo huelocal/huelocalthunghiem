@@ -86,7 +86,7 @@
                 </div>
             </a>
 
-            <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium">
+            <nav class="hidden lg:flex items-center space-x-5 text-sm font-medium">
                 <a href="#passport" data-i18n="nav_passport" class="hover:text-[#0D3322] font-bold text-[#0D3322] transition">Hộ chiếu số</a>
                 <a href="#explore" data-i18n="nav_explore" class="hover:text-[#0D3322] font-semibold text-black transition">QR Quest & Điểm đến</a>
                 <a href="#map-section" data-i18n="nav_map" class="hover:text-[#0D3322] font-semibold text-black transition">Bản đồ trải nghiệm</a>
@@ -94,6 +94,7 @@
                 <a href="#stories" data-i18n="nav_stories" class="hover:text-[#0D3322] font-semibold text-black transition">Nhật ký</a>
                 <a href="#partners" data-i18n="nav_partners" class="hover:text-[#0D3322] font-semibold text-black transition">Đối tác</a>
                 <a href="#contact" data-i18n="nav_contact" class="hover:text-[#0D3322] font-semibold text-black transition">Đặt trải nghiệm</a>
+                <a href="#about-us" data-i18n="nav_aboutus" class="hover:text-[#0D3322] font-semibold text-black transition">Về chúng tôi</a>
             </nav>
 
             <div class="flex items-center gap-3 lg:hidden">
@@ -114,6 +115,7 @@
             <a href="#stories" onclick="toggleMobileMenu()" data-i18n="m_nav_stories" class="block text-black">Nhật ký bản địa</a>
             <a href="#partners" onclick="toggleMobileMenu()" data-i18n="m_nav_partners" class="block text-black">Đối tác & Ưu đãi</a>
             <a href="#contact" onclick="toggleMobileMenu()" data-i18n="m_nav_contact" class="block text-black">Liên hệ & Đặt trải nghiệm</a>
+            <a href="#about-us" onclick="toggleMobileMenu()" data-i18n="m_nav_aboutus" class="block text-black">Về chúng tôi (About Us)</a>
         </div>
     </header>
 
@@ -582,46 +584,96 @@
         </div>
     </section>
 
-    <!-- Team Members Section -->
-    <section id="team" class="py-20 px-4 bg-white/80 backdrop-blur-md border-t border-[#0D3322]/10 relative z-10">
-        <div class="container mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
-                <span id="team-badge" class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full">Đội ngũ sáng lập</span>
-                <h2 id="team-title" class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]">Thành viên HueLocal</h2>
-                <p id="team-subtitle" class="text-black font-medium text-sm">Những bạn trẻ đam mê công nghệ và khát vọng quảng bá văn hóa Cố đô.</p>
+    <!-- 9. ABOUT US: Ý NGHĨA TÊN GỌI, MỤC ĐÍCH THÀNH LẬP & THÀNH VIÊN -->
+    <section id="about-us" class="py-20 px-4 bg-white/80 backdrop-blur-md border-t border-[#0D3322]/10 relative z-10">
+        <div class="container mx-auto space-y-16">
+            <!-- Phần 1: Câu chuyện thương hiệu, Ý nghĩa tên gọi & Mục đích thành lập -->
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span data-i18n="aboutus_badge" class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full">Về chúng tôi • About Us</span>
+                    <h2 data-i18n="aboutus_title" class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]">Câu chuyện & Sứ mệnh của HueLocal</h2>
+                    <p data-i18n="aboutus_subtitle" class="text-black font-medium text-sm">Từ tình yêu mảnh đất Cố đô đến khát vọng số hóa trải nghiệm du lịch bản địa chân thực.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Ý nghĩa tên gọi HueLocal -->
+                    <div class="bg-cream/95 rounded-3xl p-7 border border-[#0D3322]/15 shadow-lg space-y-4">
+                        <div class="w-11 h-11 rounded-2xl bg-[#0D3322] text-[#F3C68F] flex items-center justify-center text-lg shadow">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <h3 data-i18n="aboutus_name_title" class="font-serif text-xl font-bold text-[#0D3322]">Ý nghĩa tên gọi “HueLocal”</h3>
+                        <p data-i18n="aboutus_name_p1" class="text-xs sm:text-sm text-black/85 leading-relaxed">
+                            <strong>“Hue”</strong> đại diện cho Cố đô Huế trầm mặc, giàu chiều sâu di sản, nghệ thuật cung đình và nét thơ bên dòng sông Hương. <strong>“Local”</strong> là nhịp sống đời thường của người Huế — từ đôi tay nghệ nhân làng nghề, quán cà phê góc phố đến những lời chào mộc mạc “chi mô răng rứa”.
+                        </p>
+                        <p data-i18n="aboutus_name_p2" class="text-xs sm:text-sm text-black/85 leading-relaxed">
+                            Ghép lại thành <strong>HueLocal</strong>, chúng tôi gửi gắm lời mời mỗi du khách không chỉ đi ngang qua Huế như một người ghé thăm, mà thực sự sống chậm, chạm vào văn hóa bản địa với tinh thần: <em>“Come as a traveler. Leave as a friend.”</em>
+                        </p>
+                    </div>
+
+                    <!-- Mục đích thành lập HueLocal -->
+                    <div class="bg-[#0D3322] text-cream rounded-3xl p-7 border border-[#F3C68F]/30 shadow-lg space-y-4">
+                        <div class="w-11 h-11 rounded-2xl bg-[#F3C68F] text-[#0D3322] flex items-center justify-center text-lg shadow">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 data-i18n="aboutus_purpose_title" class="font-serif text-xl font-bold text-white">Mục đích thành lập HueLocal</h3>
+                        <ul class="space-y-3 text-xs sm:text-sm text-cream/90 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-[#F3C68F] mt-1 shrink-0"></i>
+                                <span data-i18n="aboutus_purpose_1"><strong>Số hóa hành trình khám phá:</strong> Biến mỗi điểm đến di tích, làng nghề và không gian văn hóa thành một trạm tương tác sinh động qua Hộ chiếu số & QR Quest.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-[#F3C68F] mt-1 shrink-0"></i>
+                                <span data-i18n="aboutus_purpose_2"><strong>Kết nối du khách với giá trị bản địa:</strong> Đưa du khách đến gần hơn với nghệ nhân, ẩm thực truyền thống và những góc nhìn chân thật của người trẻ Huế.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-[#F3C68F] mt-1 shrink-0"></i>
+                                <span data-i18n="aboutus_purpose_3"><strong>Tạo hệ sinh thái du lịch bền vững:</strong> Hỗ trợ các cơ sở lưu trú, làng nghề thủ công và đối tác địa phương tiếp cận du khách trực tiếp, minh bạch và hiệu quả.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
-                    <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('anhbao.jpg');"></div>
-                    <div class="text-center sm:text-left space-y-2">
-                        <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Leader</span>
-                        <h3 class="text-xl font-bold text-[#0D3322]">Nguyễn Phan Hoài Bảo</h3>
-                        <p id="member-desc-1" class="text-xs text-black leading-relaxed">Định hướng chiến lược, điều phối hoạt động chung và dẫn dắt đội ngũ phát triển dự án HueLocal.</p>
-                    </div>
+            <!-- Phần 2: Đội ngũ sáng lập -->
+            <div id="team">
+                <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                    <span id="team-badge" data-i18n="team_badge" class="text-[#0D3322] font-bold uppercase text-xs tracking-widest bg-[#0D3322]/10 px-3 py-1 rounded-full">Đội ngũ sáng lập</span>
+                    <h2 id="team-title" data-i18n="team_title" class="font-serif text-3xl sm:text-4xl font-bold text-[#0D3322]">Thành viên HueLocal</h2>
+                    <p id="team-subtitle" data-i18n="team_subtitle" class="text-black font-medium text-sm">Những bạn trẻ đam mê công nghệ và khát vọng quảng bá văn hóa Cố đô.</p>
                 </div>
-                <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
-                    <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('anhhieu.jpg');"></div>
-                    <div class="text-center sm:text-left space-y-2">
-                        <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Profile picture</span>
-                        <h3 class="text-xl font-bold text-[#0D3322]">Phạm Gia Hiếu</h3>
-                        <p id="member-desc-2" class="text-xs text-black leading-relaxed">Thiết kế giao diện, hình ảnh thương hiệu và định hình phong cách thẩm mỹ mang đậm dấu ấn Cố đô.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
+                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('anhbao.jpg');"></div>
+                        <div class="text-center sm:text-left space-y-2">
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Leader</span>
+                            <h3 class="text-xl font-bold text-[#0D3322]">Nguyễn Phan Hoài Bảo</h3>
+                            <p id="member-desc-1" data-i18n="member_desc_1" class="text-xs text-black leading-relaxed">Định hướng chiến lược, điều phối hoạt động chung và dẫn dắt đội ngũ phát triển dự án HueLocal.</p>
+                        </div>
                     </div>
-                </div>
-                <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
-                    <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('hungho.jpg');"></div>
-                    <div class="text-center sm:text-left space-y-2">
-                        <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Manager</span>
-                        <h3 class="text-xl font-bold text-[#0D3322]">Hồ Hùng</h3>
-                        <p id="member-desc-3" class="text-xs text-black leading-relaxed">Quản lý vận hành, kế hoạch triển khai và kết nối các đối tác dịch vụ trong hệ sinh thái.</p>
+                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
+                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('anhhieu.jpg');"></div>
+                        <div class="text-center sm:text-left space-y-2">
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Profile picture</span>
+                            <h3 class="text-xl font-bold text-[#0D3322]">Phạm Gia Hiếu</h3>
+                            <p id="member-desc-2" data-i18n="member_desc_2" class="text-xs text-black leading-relaxed">Thiết kế giao diện, hình ảnh thương hiệu và định hình phong cách thẩm mỹ mang đậm dấu ấn Cố đô.</p>
+                        </div>
                     </div>
-                </div>
-                <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
-                    <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('minhdat.jpg');"></div>
-                    <div class="text-center sm:text-left space-y-2">
-                        <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Media leader</span>
-                        <h3 class="text-xl font-bold text-[#0D3322]">Ngô Hoàng Minh Đạt</h3>
-                        <p id="member-desc-4" class="text-xs text-black leading-relaxed">Dẫn dắt chiến lược truyền thông, kỹ thuật hệ thống web, lập trình CMS và tích hợp dữ liệu.</p>
+                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
+                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('hungho.jpg');"></div>
+                        <div class="text-center sm:text-left space-y-2">
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Manager</span>
+                            <h3 class="text-xl font-bold text-[#0D3322]">Hồ Hùng</h3>
+                            <p id="member-desc-3" data-i18n="member_desc_3" class="text-xs text-black leading-relaxed">Quản lý vận hành, kế hoạch triển khai và kết nối các đối tác dịch vụ trong hệ sinh thái.</p>
+                        </div>
+                    </div>
+                    <div class="bg-cream/90 rounded-3xl p-8 border border-[#0D3322]/15 flex flex-col sm:flex-row items-center gap-6 shadow-lg group hover:border-[#0D3322] transition">
+                        <div class="w-32 h-32 rounded-2xl bg-cover bg-center shrink-0 shadow-md border-2 border-[#0D3322]" style="background-image: url('minhdat.jpg');"></div>
+                        <div class="text-center sm:text-left space-y-2">
+                            <span class="text-xs text-[#0D3322] font-bold uppercase tracking-wider">Media leader</span>
+                            <h3 class="text-xl font-bold text-[#0D3322]">Ngô Hoàng Minh Đạt</h3>
+                            <p id="member-desc-4" data-i18n="member_desc_4" class="text-xs text-black leading-relaxed">Dẫn dắt chiến lược truyền thông, kỹ thuật hệ thống web, lập trình CMS và tích hợp dữ liệu.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -658,6 +710,7 @@
                     <li><a href="#explore" data-i18n="f_link_2" class="hover:text-white transition">QR Quest & Điểm đến</a></li>
                     <li><a href="#map-section" data-i18n="f_link_3" class="hover:text-white transition">Bản đồ trải nghiệm</a></li>
                     <li><a href="#ai-companion" data-i18n="f_link_4" class="hover:text-white transition">AI Travel Companion</a></li>
+                    <li><a href="#about-us" data-i18n="f_link_5" class="hover:text-white transition">Về chúng tôi (About Us)</a></li>
                 </ul>
             </div>
             <div>
@@ -879,6 +932,7 @@
                 nav_stories: 'Nhật ký',
                 nav_partners: 'Đối tác',
                 nav_contact: 'Đặt trải nghiệm',
+                nav_aboutus: 'Về chúng tôi',
                 m_nav_passport: 'Hộ chiếu số (Digital Passport)',
                 m_nav_explore: 'QR Quest & Điểm đến',
                 m_nav_map: 'Bản đồ trải nghiệm',
@@ -886,6 +940,7 @@
                 m_nav_stories: 'Nhật ký bản địa',
                 m_nav_partners: 'Đối tác & Ưu đãi',
                 m_nav_contact: 'Liên hệ & Đặt trải nghiệm',
+                m_nav_aboutus: 'Về chúng tôi (About Us)',
                 hero_title: 'Hộ chiếu số kết nối & khám phá văn hóa bản địa Huế.',
                 hero_desc: 'Quét mã QR tại điểm đến, hoàn thành thử thách văn hóa, tích lũy HuePoint, mở khóa huy hiệu và nhận ưu đãi trực tiếp từ các đối tác bản địa tại Cố đô.',
                 hero_btn_primary: 'Mở Hộ chiếu số của bạn',
@@ -975,12 +1030,30 @@
                 contact_msg_placeholder: 'Ví dụ: Làm hoa giấy Thanh Tiên, thuê áo dài Cổ Lầu, mã ưu đãi Pass...',
                 privacy_label: 'Tôi đồng ý để HueLocal sử dụng thông tin liên hệ này nhằm sắp xếp và xác nhận dịch vụ trải nghiệm theo Chính sách bảo vệ dữ liệu cá nhân.',
                 submit_contact_btn: 'Gửi yêu cầu đặt trải nghiệm',
+                aboutus_badge: 'Về chúng tôi • About Us',
+                aboutus_title: 'Câu chuyện & Sứ mệnh của HueLocal',
+                aboutus_subtitle: 'Từ tình yêu mảnh đất Cố đô đến khát vọng số hóa trải nghiệm du lịch bản địa chân thực.',
+                aboutus_name_title: 'Ý nghĩa tên gọi “HueLocal”',
+                aboutus_name_p1: '<strong>“Hue”</strong> đại diện cho Cố đô Huế trầm mặc, giàu chiều sâu di sản, nghệ thuật cung đình và nét thơ bên dòng sông Hương. <strong>“Local”</strong> là nhịp sống đời thường của người Huế — từ đôi tay nghệ nhân làng nghề, quán cà phê góc phố đến những lời chào mộc mạc “chi mô răng rứa”.',
+                aboutus_name_p2: 'Ghép lại thành <strong>HueLocal</strong>, chúng tôi gửi gắm lời mời mỗi du khách không chỉ đi ngang qua Huế như một người ghé thăm, mà thực sự sống chậm, chạm vào văn hóa bản địa với tinh thần: <em>“Come as a traveler. Leave as a friend.”</em>',
+                aboutus_purpose_title: 'Mục đích thành lập HueLocal',
+                aboutus_purpose_1: '<strong>Số hóa hành trình khám phá:</strong> Biến mỗi điểm đến di tích, làng nghề và không gian văn hóa thành một trạm tương tác sinh động qua Hộ chiếu số & QR Quest.',
+                aboutus_purpose_2: '<strong>Kết nối du khách với giá trị bản địa:</strong> Đưa du khách đến gần hơn với nghệ nhân, ẩm thực truyền thống và những góc nhìn chân thật của người trẻ Huế.',
+                aboutus_purpose_3: '<strong>Tạo hệ sinh thái du lịch bền vững:</strong> Hỗ trợ các cơ sở lưu trú, làng nghề thủ công và đối tác địa phương tiếp cận du khách trực tiếp, minh bạch và hiệu quả.',
+                team_badge: 'Đội ngũ sáng lập',
+                team_title: 'Thành viên HueLocal',
+                team_subtitle: 'Những bạn trẻ đam mê công nghệ và khát vọng quảng bá văn hóa Cố đô.',
+                member_desc_1: 'Định hướng chiến lược, điều phối hoạt động chung và dẫn dắt đội ngũ phát triển dự án HueLocal.',
+                member_desc_2: 'Thiết kế giao diện, hình ảnh thương hiệu và định hình phong cách thẩm mỹ mang đậm dấu ấn Cố đô.',
+                member_desc_3: 'Quản lý vận hành, kế hoạch triển khai và kết nối các đối tác dịch vụ trong hệ sinh thái.',
+                member_desc_4: 'Dẫn dắt chiến lược truyền thông, kỹ thuật hệ thống web, lập trình CMS và tích hợp dữ liệu.',
                 footer_desc: 'Explore Hue. Collect Experiences. Live Local. Nền tảng hộ chiếu số kết nối và khám phá văn hóa bản địa Huế.',
                 footer_col_1: 'Tính năng HueLocal Pass',
                 f_link_1: 'Hộ chiếu số (Digital Passport)',
                 f_link_2: 'QR Quest & Điểm đến',
                 f_link_3: 'Bản đồ trải nghiệm',
                 f_link_4: 'AI Travel Companion',
+                f_link_5: 'Về chúng tôi (About Us)',
                 footer_col_2: 'Pháp lý & Dữ liệu',
                 f_legal_1: 'Tuyên bố Hộ chiếu trải nghiệm',
                 f_legal_2: 'Chính sách bảo vệ dữ liệu cá nhân',
@@ -1016,6 +1089,7 @@
                 nav_stories: 'Stories',
                 nav_partners: 'Partners',
                 nav_contact: 'Book Experience',
+                nav_aboutus: 'About Us',
                 m_nav_passport: 'Digital Experience Passport',
                 m_nav_explore: 'QR Quest & Destinations',
                 m_nav_map: 'Local Experience Map',
@@ -1023,6 +1097,7 @@
                 m_nav_stories: 'Local Stories',
                 m_nav_partners: 'Partners & Rewards',
                 m_nav_contact: 'Contact & Book Experience',
+                m_nav_aboutus: 'About Us & Team',
                 hero_title: 'Digital Experience Passport Connecting You with Local Hue Culture.',
                 hero_desc: 'Scan QR codes at local checkpoints, complete cultural quests, earn HuePoints, unlock badges, and redeem partner rewards across the Ancient Capital.',
                 hero_btn_primary: 'Open Your Digital Passport',
@@ -1112,12 +1187,30 @@
                 contact_msg_placeholder: 'E.g., Thanh Tien paper flower workshop, Co Lau Ao Dai rental, Pass voucher...',
                 privacy_label: 'I consent to HueLocal using these contact details to arrange and confirm my experience under the Personal Data Protection Policy.',
                 submit_contact_btn: 'Submit Experience Request',
+                aboutus_badge: 'About Us',
+                aboutus_title: 'The Story & Mission of HueLocal',
+                aboutus_subtitle: 'Born from a love for the Ancient Capital and a vision to digitize authentic local travel experiences.',
+                aboutus_name_title: 'Meaning Behind “HueLocal”',
+                aboutus_name_p1: '<strong>“Hue”</strong> represents the serene Ancient Capital—rich in royal heritage, imperial art, and poetry along the Perfume River. <strong>“Local”</strong> embodies the everyday rhythm of Hue residents—from master artisans in craft villages to neighborhood cafes and warm dialect greetings.',
+                aboutus_name_p2: 'Together, <strong>HueLocal</strong> invites every traveler not merely to pass through Hue as a sightseer, but to slow down and connect deeply with local culture under the spirit: <em>“Come as a traveler. Leave as a friend.”</em>',
+                aboutus_purpose_title: 'Why HueLocal Was Founded',
+                aboutus_purpose_1: '<strong>Digitize Cultural Exploration:</strong> Turn heritage landmarks, craft villages, and cultural spaces into interactive checkpoints via Digital Passports & QR Quests.',
+                aboutus_purpose_2: '<strong>Connect Travelers with Authentic Roots:</strong> Bring visitors closer to local artisans, traditional cuisine, and genuine perspectives from Hue’s youth.',
+                aboutus_purpose_3: '<strong>Build a Sustainable Local Ecosystem:</strong> Empower homestays, craft workshops, and local businesses to reach travelers directly and transparently.',
+                team_badge: 'Founding Team',
+                team_title: 'HueLocal Team Members',
+                team_subtitle: 'Passionate young innovators dedicated to sharing the cultural heritage of Hue.',
+                member_desc_1: 'Leads strategic direction, coordinates overall operations, and guides the development of the HueLocal project.',
+                member_desc_2: 'Designs user interfaces, brand visuals, and crafts an aesthetic identity deeply rooted in Hue heritage.',
+                member_desc_3: 'Manages operations, implementation roadmaps, and connects service partners across the local ecosystem.',
+                member_desc_4: 'Leads media strategy, web engineering, CMS programming, and data integration.',
                 footer_desc: 'Explore Hue. Collect Experiences. Live Local. Digital experience passport connecting travelers with local Hue culture.',
                 footer_col_1: 'HueLocal Pass Features',
                 f_link_1: 'Digital Experience Passport',
                 f_link_2: 'QR Quest & Destinations',
                 f_link_3: 'Local Experience Map',
                 f_link_4: 'AI Travel Companion',
+                f_link_5: 'About Us & Team',
                 footer_col_2: 'Legal & Privacy',
                 f_legal_1: 'Experience Passport Disclaimer',
                 f_legal_2: 'Personal Data Protection Policy',
@@ -1145,6 +1238,15 @@
                 btn_understood: 'Understood'
             }
         };
+
+        const HTML_I18N_KEYS = new Set([
+            'ai_welcome',
+            'aboutus_name_p1',
+            'aboutus_name_p2',
+            'aboutus_purpose_1',
+            'aboutus_purpose_2',
+            'aboutus_purpose_3'
+        ]);
 
         const spotsData = [
             {
@@ -2428,7 +2530,7 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (dict[key] !== undefined) {
-                    if (key === 'ai_welcome') {
+                    if (HTML_I18N_KEYS.has(key)) {
                         el.innerHTML = dict[key];
                     } else {
                         el.innerText = dict[key];
