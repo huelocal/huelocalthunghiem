@@ -84,7 +84,7 @@
             <a href="#home" class="text-2xl font-black text-[#0D3322] tracking-wider flex items-center gap-2">
                 <img src="avthuelocal.jpg" alt="HueLocal Logo" class="w-9 h-9 object-cover rounded-xl border border-[#0D3322]/20 shadow-sm">
                 <div>
-                    <span class="text-[#0D3322]">HUE</span>LOCAL <span class="notranslate text-xs font-extrabold bg-[#0D3322] text-[#F3C68F] px-2 py-0.5 rounded-md align-middle">PASS</span>
+                    <span class="text-[#0D3322]">HUE</span>LOCAL <span class="text-xs font-extrabold bg-[#0D3322] text-[#F3C68F] px-2 py-0.5 rounded-md align-middle">PASS</span>
                 </div>
             </a>
 
@@ -399,7 +399,7 @@
                                 <div id="passport-progress-bar" class="bg-[#F3C68F] h-full transition-all duration-500" style="width: 0%;"></div>
                             </div>
                             <p class="text-[10px] text-cream/70 leading-snug pt-1">
-                                * Hộ chiếu trải nghiệm điện tử, không phải hộ chiếu/giấy tờ xuất nhập cảnh do Nhà nước cấp.
+- Hộ chiếu trải nghiệm điện tử, không phải hộ chiếu/giấy tờ xuất nhập cảnh do Nhà nước cấp.
                             </p>
                         </div>
                     </div>
@@ -427,6 +427,60 @@
                                 <i class="fa-solid fa-gift text-[#0D3322]"></i> Ưu đãi đối tác mở khóa từ HuePoint
                             </h3>
                             <div id="rewards-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+                        </div>
+
+                        <!-- Mời bạn bè & Người thân nhận HuePoints (Referral Program) -->
+                        <div class="bg-[#0D3322] text-cream rounded-2xl p-5 border border-[#F3C68F]/40 space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-widest bg-[#F3C68F] text-[#0D3322] px-2.5 py-0.5 rounded-full">
+                                        Referral Program • Lan tỏa Huế
+                                    </span>
+                                    <h3 class="font-bold text-white text-sm sm:text-base mt-1.5 flex items-center gap-2">
+                                        <i class="fa-solid fa-user-group text-[#F3C68F]"></i>
+                                        <span>Giới thiệu bạn bè & Người thân (+25 HuePoints)</span>
+                                    </h3>
+                                    <p class="text-[11px] text-cream/85 mt-0.5">
+                                        Chia sẻ mã Hộ chiếu của bạn: Bạn nhận <strong>+25 pts</strong> mỗi lượt giới thiệu hợp lệ, bạn bè nhận ngay <strong>+15 pts</strong> quà chào mừng.
+                                    </p>
+                                </div>
+                                <div class="text-left sm:text-right shrink-0">
+                                    <span class="text-[11px] text-cream/70 block">Đã giới thiệu</span>
+                                    <span class="font-black text-base text-[#F3C68F]"><span id="referral-count">0</span> / 10 bạn</span>
+                                </div>
+                            </div>
+
+                            <!-- Mã & Link của tôi -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/10 p-3.5 rounded-xl border border-white/15">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div>
+                                        <div class="text-[10px] uppercase text-cream/65">Mã giới thiệu của bạn</div>
+                                        <div id="my-referral-code" class="font-mono font-black text-base text-[#F3C68F]">HL-GUEST</div>
+                                    </div>
+                                    <button type="button" onclick="copyReferralCode()" class="bg-[#F3C68F] text-[#0D3322] px-3 py-1.5 rounded-lg text-[11px] font-extrabold hover:opacity-90 transition">
+                                        <i class="fa-regular fa-copy mr-1"></i> <span>Sao chép mã</span>
+                                    </button>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 sm:border-l sm:border-white/15 sm:pl-3">
+                                    <div>
+                                        <div class="text-[10px] uppercase text-cream/65">Link mời nhanh</div>
+                                        <div class="text-[11px] text-cream/90 font-mono truncate max-w-[150px]" id="my-referral-link-preview">?ref=HL-GUEST</div>
+                                    </div>
+                                    <button type="button" onclick="shareReferralLink()" class="bg-white text-[#0D3322] px-3 py-1.5 rounded-lg text-[11px] font-extrabold hover:bg-cream transition">
+                                        <i class="fa-solid fa-share-nodes mr-1"></i> <span>Chia sẻ link</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Ô nhập mã của người giới thiệu -->
+                            <form id="referral-redeem-form" onsubmit="handleRedeemReferral(event)" class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="input-referral-code" placeholder="Nhập mã giới thiệu từ bạn bè (VD: HL-4821) để nhận +15 pts..."
+                                    class="flex-1 bg-cream text-black placeholder:text-black/50 rounded-xl px-3.5 py-2.5 text-xs font-semibold uppercase focus:outline-none">
+                                <button type="submit" id="btn-redeem-referral" class="bg-[#F3C68F] text-[#0D3322] px-4 py-2.5 rounded-xl text-xs font-extrabold hover:opacity-95 transition shrink-0">
+                                    Nhận +15 HuePoints
+                                </button>
+                            </form>
+                            <div id="referral-status-msg" class="text-[11px] font-semibold text-[#F3C68F] hidden"></div>
                         </div>
                     </div>
                 </div>
@@ -619,7 +673,7 @@
             </form>
 
             <p class="text-[11px] text-cream/75 leading-snug">
-                * Nội dung do AI tạo ra nhằm hỗ trợ tham khảo trải nghiệm; giờ mở cửa, giá vé hoặc lịch trình thực tế tại từng điểm đến có thể thay đổi theo mùa/thời tiết.
+- Nội dung do AI tạo ra nhằm hỗ trợ tham khảo trải nghiệm; giờ mở cửa, giá vé hoặc lịch trình thực tế tại từng điểm đến có thể thay đổi theo mùa/thời tiết.
             </p>
         </div>
     </section>
@@ -1396,7 +1450,9 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
                 origin: 'Huế, Việt Nam',
                 code: 'HL-' + Math.floor(1000 + Math.random() * 9000),
                 points: 0,
-                completedSpots: []
+                completedSpots: [],
+                referralCount: 0,
+                referredBy: ''
             }
         };
 
@@ -1416,6 +1472,115 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
 
         function goToQrScanner() {
             window.location.href = 'qr-scan.html?lang=vi';
+        }
+
+        /* ================= REFERRAL SYSTEM (MỜI BẠN BÈ TÍCH ĐIỂM) ================= */
+        function ensureReferralFields() {
+            if (typeof db.passport.referralCount !== 'number') db.passport.referralCount = 0;
+            if (!db.passport.referredBy) db.passport.referredBy = '';
+        }
+
+        function getReferralShareUrl() {
+            const baseUrl = window.location.origin + window.location.pathname;
+            return `${baseUrl}?ref=${encodeURIComponent(db.passport.code)}`;
+        }
+
+        function renderReferralUI() {
+            ensureReferralFields();
+            const myCodeEl = document.getElementById('my-referral-code');
+            const linkPreviewEl = document.getElementById('my-referral-link-preview');
+            const countEl = document.getElementById('referral-count');
+            const redeemForm = document.getElementById('referral-redeem-form');
+            const statusMsg = document.getElementById('referral-status-msg');
+
+            if (!myCodeEl) return;
+
+            myCodeEl.innerText = db.passport.code;
+            linkPreviewEl.innerText = `?ref=${db.passport.code}`;
+            countEl.innerText = db.passport.referralCount;
+
+            if (db.passport.referredBy) {
+                redeemForm.classList.add('hidden');
+                statusMsg.classList.remove('hidden');
+                statusMsg.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Bạn đã nhận +15 HuePoints từ mã giới thiệu <strong>#${db.passport.referredBy}</strong>.`;
+            }
+        }
+
+        function copyReferralCode() {
+            navigator.clipboard?.writeText(db.passport.code);
+            alert(`Đã sao chép mã giới thiệu: ${db.passport.code}`);
+        }
+
+        async function shareReferralLink() {
+            const shareUrl = getReferralShareUrl();
+            const shareText = `Khám phá Huế cùng HueLocal Pass! Nhập mã ${db.passport.code} của mình để nhận ngay +15 HuePoints vào Hộ chiếu số nhé:`;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'HueLocal Pass — Mời bạn khám phá Huế',
+                        text: shareText,
+                        url: shareUrl
+                    });
+                    return;
+                } catch (_) {}
+            }
+
+            navigator.clipboard?.writeText(`${shareText} ${shareUrl}`);
+            alert('Đã sao chép liên kết mời bạn bè! Hãy gửi cho bạn bè hoặc người thân của bạn.');
+        }
+
+        function handleRedeemReferral(e) {
+            e.preventDefault();
+            ensureReferralFields();
+
+            if (db.passport.referredBy) {
+                alert('Hộ chiếu này đã sử dụng mã giới thiệu trước đó.');
+                return;
+            }
+
+            const rawInput = document.getElementById('input-referral-code').value.trim().toUpperCase().replace(/^#/, '');
+            if (!/^HL-\d{4}$/.test(rawInput)) {
+                alert('Mã giới thiệu chưa đúng định dạng (ví dụ hợp lệ: HL-4821).');
+                return;
+            }
+
+            if (rawInput === db.passport.code.toUpperCase()) {
+                alert('Bạn không thể tự nhập mã giới thiệu của chính mình.');
+                return;
+            }
+
+            db.passport.referredBy = rawInput;
+            db.passport.points += 15;
+            saveDB();
+            renderPassport();
+            renderReferralUI();
+
+            const referralLog = {
+                type: 'referral',
+                referrerCode: rawInput,
+                refereeCode: db.passport.code,
+                refereeName: db.passport.holderName,
+                referrerBonus: 25,
+                refereeBonus: 15,
+                "Ho Ten": `[REFERRAL] ${db.passport.holderName} (${db.passport.code})`,
+                "Lien He": `Mã mời: ${rawInput}`,
+                "Ngay Di": new Date().toLocaleDateString(),
+                "So Khach": "+25 / +15 pts",
+                "Loi Nhan": `Giới thiệu bạn bè: Chủ mã ${rawInput} (+25 pts), Khách mới ${db.passport.code} (+15 pts)`,
+                "Thoi Gian": new Date().toLocaleString()
+            };
+
+            db.bookings.push(referralLog);
+            saveDB();
+
+            fetch(HUELOCAL_GAS_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(referralLog)
+            }).catch(() => {});
+
+            alert(`Chúc mừng! Bạn đã nhận +15 HuePoints từ mã giới thiệu ${rawInput}.`);
         }
 
         /* ================= GREEN TOUR PROGRAM ================= */
@@ -2115,6 +2280,7 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
                 `;
             }).join('');
 
+            renderReferralUI();
             renderPassportCanvas();
         }
 
@@ -2514,6 +2680,16 @@ Nếu người dùng hỏi giờ mở cửa, giá vé, thời tiết hoặc tìn
             const matchedSpotId = resolveSpotFromParam(params.get('qr'));
             if (matchedSpotId) {
                 openPlaceDetail(matchedSpotId, true);
+            }
+
+            const refParam = params.get('ref');
+            if (refParam && !db.passport.referredBy) {
+                const cleanRef = refParam.trim().toUpperCase().replace(/^#/, '');
+                const refInput = document.getElementById('input-referral-code');
+                if (refInput && cleanRef !== db.passport.code) {
+                    refInput.value = cleanRef;
+                    document.getElementById('passport')?.scrollIntoView({ behavior: 'smooth' });
+                }
             }
         });
     </script>
